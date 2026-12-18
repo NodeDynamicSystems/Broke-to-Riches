@@ -30,7 +30,6 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         GENERATE_INFOPLIST_FILE: NO
-        CODE_SIGN_ENTITLEMENTS: BrokeToRiches.entitlements
     info:
       path: BrokeToRiches/Info.plist
       properties:
@@ -38,8 +37,11 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
-        # The shared Live Auction uses iCloud (CloudKit); see AuctionBridge.swift.
-        BTRCloudKitEnabled: true
+        # Multiplayer Live Auction (iCloud/CloudKit, see AuctionBridge.swift). Off until the
+        # iCloud container is set up. To turn on: set this to true, add
+        # CODE_SIGN_ENTITLEMENTS: BrokeToRiches.entitlements above, and set ICLOUD_ENABLED
+        # to "true" in .github/workflows/ios.yml.
+        BTRCloudKitEnabled: false
         LSApplicationCategoryType: public.app-category.simulation-games
         UILaunchScreen:
           UIColorName: LaunchBackground

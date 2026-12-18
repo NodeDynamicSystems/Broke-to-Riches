@@ -56,7 +56,7 @@ final class AuctionBridge: NSObject, WKScriptMessageHandlerWithReply {
         switch action {
         case "status":
             guard Self.cloudEnabled else {
-                return ["available": false, "playerId": playerId, "reason": "This build doesn't include iCloud."]
+                return ["available": false, "playerId": playerId, "reason": "Bidding against other players is coming soon."]
             }
             let status = try await container.accountStatus()
             guard status == .available else {

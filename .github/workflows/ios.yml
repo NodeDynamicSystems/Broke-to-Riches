@@ -77,6 +77,8 @@ jobs:
       run:
         working-directory: ios
     env:
+      # Set to "true" once multiplayer (iCloud) is enabled in ios/project.yml.
+      ICLOUD_ENABLED: "false"
       DAX_TEAM_ID: ${{ vars.DAX_TEAM_ID || secrets.DAX_TEAM_ID }}
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -125,6 +127,7 @@ jobs:
           grep -q "ARCHIVE SUCCEEDED" build/archive.log
 
       - name: Embed iCloud entitlements
+        if: env.ICLOUD_ENABLED == 'true'
         run: |
           # The archive is unsigned, so its entitlements must be attached here for the
           # export step to carry them into the App Store signature.
@@ -138,6 +141,7 @@ jobs:
           codesign -d --entitlements - "$APP"
 
       - name: Export signed app and check iCloud
+        if: env.ICLOUD_ENABLED == 'true'
         run: |
           cat > build/ExportCheck.plist <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
