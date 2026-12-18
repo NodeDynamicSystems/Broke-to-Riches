@@ -144,7 +144,39 @@ h3{font-size:.95rem;margin:16px 0 8px;color:#475569;font-weight:600;border-botto
 .auction-nav button{background:#334155;color:#e2e8f0;border:1px solid #475569;border-radius:10px;padding:10px 14px;font-weight:700;min-width:48px}
 .auction-nav button:disabled{opacity:.35}
 .auction-nav .auction-pos{font-size:.8rem;color:#94a3b8;text-align:center;flex:1}
-#auctionBidInput{width:100%;max-width:280px;min-width:200px;padding:12px 14px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#f8fafc;font-size:1rem;box-sizing:border-box}
+#auctionBidInput{flex:1;min-width:0;padding:12px 14px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#f8fafc;font-size:1rem;box-sizing:border-box;margin:0}
+.auction-lux .lot-img{width:100%;aspect-ratio:320/100;object-fit:cover;border-radius:10px;margin-bottom:12px;display:block}
+.lot-emoji{display:flex;align-items:center;justify-content:center;font-size:2.6rem;background:#1e293b}
+.lux-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;margin:4px 0 10px}
+.lux-grid div{background:rgba(255,255,255,.06);border:1px solid #334155;border-radius:8px;padding:6px 4px;display:flex;flex-direction:column;gap:2px}
+.lux-grid span{font-size:.62rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em}
+.lux-grid b{font-size:.82rem;color:#f8fafc}
+.lux-grid .closing{border-color:#dc2626;background:rgba(220,38,38,.15)}
+.lux-grid .closing b{color:#fca5a5}
+.quick-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;margin-top:4px}
+.quick-bid{background:#334155;color:#f8fafc;border:1px solid #475569;padding:6px 2px;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.7rem}
+.quick-bid b{font-size:.74rem;color:#fbbf24}
+.custom-bid{display:flex;gap:8px;width:100%;margin-top:8px}
+.gold-btn{background:linear-gradient(135deg,#b45309,#fbbf24);color:#0f172a;font-weight:800;border:none;min-width:84px}
+.mode-pill{font-size:.72rem;font-weight:700;padding:5px 10px;border-radius:20px;background:#334155;color:#e2e8f0;white-space:nowrap}
+.mode-pill.online{background:#14532d;color:#86efac}
+.mode-pill.solo{background:#3f3f46;color:#e4e4e7}
+.bid-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;margin-bottom:6px}
+.bid-row.mine{background:#f0fdf4;border-color:#86efac}
+.bid-rank{width:26px;text-align:center;font-weight:700;color:#64748b}
+.bid-name{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bid-amt{font-weight:800;color:#0f172a}
+.lot-row{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.lot-thumb{width:112px;flex-shrink:0;aspect-ratio:320/100;object-fit:cover;border-radius:8px;font-size:1.6rem}
+.lot-row-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lot-row-text b{font-size:.88rem;color:#0f172a}
+.lot-row-text span{font-size:.76rem;color:#64748b}
+.biz-scene{display:block;width:100%;aspect-ratio:320/100;object-fit:cover;border-radius:9px;margin-bottom:10px;background:#e2e8f0}
+.character-emoji img{height:150px;width:auto;display:block}
+.showcase-bg.scene{opacity:1;background-size:cover;background-position:center bottom}
+.modal-option img.char-thumb{height:62px;width:auto}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:2000;background:#0f172a;color:#f8fafc;padding:12px 14px;border-radius:12px;font-size:.88rem;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s;pointer-events:none;max-width:480px;margin:0 auto}
+.toast.visible{opacity:1;transform:translateY(0)}
 
 .stats{font-size:.85rem;color:#64748b;margin-bottom:10px}
 button{
@@ -201,7 +233,7 @@ input[type=number],input[type=text]{width:100%;padding:12px;border-radius:10px;b
 .category-header.open .arrow{transform:rotate(90deg)}
 .category-body{display:none;padding:4px 0 12px}
 .category-body.open{display:block}
-.showcase{position:relative;height:240px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#e0f2fe 0%,#bae6fd 40%,#7dd3fc 100%);border:1px solid #e2e8f0;margin-bottom:12px}
+.showcase{position:relative;height:250px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#e0f2fe 0%,#bae6fd 40%,#7dd3fc 100%);border:1px solid #e2e8f0;margin-bottom:12px}
 .showcase-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4.5rem;opacity:.35;pointer-events:none}
 .showcase-bg.empty{font-size:1rem;color:#64748b;opacity:.6}
 .showcase-content{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 16px}
@@ -384,6 +416,7 @@ input[type=number],input[type=text]{width:100%;padding:12px;border-radius:10px;b
         <span id="goldCountDisplay">× 0</span>
       </div>
     </div>
+    <div class="small" id="showcaseTier" style="margin:-4px 0 10px;"></div>
     <div class="showcase-controls">
       <button onclick="openCharacterModal()">Character</button>
       <button onclick="openTitleModal()">Title</button>
@@ -536,7 +569,7 @@ input[type=number],input[type=text]{width:100%;padding:12px;border-radius:10px;b
       <div>
         <div style="font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;">Exclusive</div>
         <h2 style="margin:4px 0;color:#fbbf24;border:none;padding:0;">Live Auction</h2>
-        <div class="small" style="color:#cbd5e1;">Ultra-rare lots · 3-hour windows</div>
+        <div class="small" style="color:#cbd5e1;">Ultra-rare lots · bid against other players</div>
       </div>
       <div style="font-size:1.8rem;">🔨</div>
     </div>
@@ -554,24 +587,32 @@ input[type=number],input[type=text]{width:100%;padding:12px;border-radius:10px;b
 
 <div id="page-auction" class="page">
   <div class="card" style="background:linear-gradient(160deg,#0f172a 0%,#1e293b 50%,#0f172a 100%);color:#f8fafc;border:1px solid #334155;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
       <h2 style="margin:0;color:#fbbf24;border:none;padding:0;">Live Auction</h2>
-      <button onclick="showPage('vault')" style="font-size:.8rem;background:#334155;color:#e2e8f0;border:1px solid #475569;">← Vault</button>
-    </div>
-    <div class="small" style="color:#94a3b8;margin-bottom:12px;">3-hour windows · Browse past, live, and upcoming on one stage</div>
-    <div class="auction-stage">
-      <div class="auction-track-wrap">
-        <div class="auction-track" id="auctionTrack"></div>
-      </div>
-      <div class="auction-nav">
-        <button type="button" id="auctionPrevBtn" onclick="auctionBrowse(-1)">←</button>
-        <div class="auction-pos" id="auctionPosLabel">Live</div>
-        <button type="button" id="auctionNextBtn" onclick="auctionBrowse(1)">→</button>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="mode-pill" id="auctionModePill">Connecting…</span>
+        <button onclick="showPage('vault')" style="font-size:.8rem;background:#334155;color:#e2e8f0;border:1px solid #475569;min-height:36px;padding:6px 10px;">← Vault</button>
       </div>
     </div>
+    <div class="small" id="auctionModeNote" style="color:#94a3b8;margin-bottom:12px;line-height:1.4;"></div>
+    <div id="auctionLive"></div>
   </div>
   <div class="card">
-    <div class="small" style="color:#64748b;">2 further lots remain hidden deeper in the queue and will appear on later rotations.</div>
+    <h2>Bids on this lot</h2>
+    <div id="auctionBids"></div>
+  </div>
+  <div class="card">
+    <h2>Your paddle</h2>
+    <div id="auctionPaddle"></div>
+  </div>
+  <div class="card">
+    <h2>Up next</h2>
+    <div class="small" style="margin:-8px 0 10px;">A new lot every 3 hours. The lineup shifts when a lot sells.</div>
+    <div id="auctionUpcoming"></div>
+  </div>
+  <div class="card">
+    <h2>Recent results</h2>
+    <div id="auctionResults"></div>
   </div>
 </div>
 
@@ -693,6 +734,7 @@ input[type=number],input[type=text]{width:100%;padding:12px;border-radius:10px;b
   <button class="nav-btn" onclick="showPage('more')"><span>⋯</span> More</button>
 </div>
 
+<script src="art.js"></script>
 <script>
 // ============================================================
 // BROKE TO RICHES - FULL COMPLETE VERSION
@@ -706,14 +748,18 @@ const CHARACTERS = [
   {id:"char3",emoji:"🧑‍💻",name:"Tech Founder"},
   {id:"char4",emoji:"🧔",name:"Tycoon"},
   {id:"char5",emoji:"👵",name:"Veteran Investor"},
-  {id:"char6",emoji:"🧑",name:"Hustler"}
+  {id:"char6",emoji:"🧑",name:"Hustler"},
+  {id:"char7",emoji:"👱‍♀️",name:"Heiress"},
+  {id:"char8",emoji:"🧔🏾",name:"Mogul"}
 ];
 
 const TREASURE_VISUALS = {
   "pricetower":"🏢","mansion":"🏡","island":"🏝️","flatiron":"🏛️","gilded":"🏰","fifthave":"🏨","chrysler":"🌆","malibu":"🏖️","naples":"🌴",
   "malibucrest":"🏖️","bridgehampton":"🏡",
   "porsche":"🏎️","ferrari":"🚗","yacht55":"🛥️","bugatti":"🏎️","jetcj4":"✈️","heli145":"🚁","heli139":"🚁","rolls":"🚘","jetg700":"✈️","yacht88":"🛳️",
-  "corvette":"🏎️","gt3rs":"🏎️","db12":"🚗","mclaren750":"🏎️","revuelto":"🏎️","f1car":"🏁","pagani":"🏎️"
+  "corvette":"🏎️","gt3rs":"🏎️","db12":"🚗","mclaren750":"🏎️","revuelto":"🏎️","f1car":"🏁","pagani":"🏎️",
+  "cybertruck":"🛻","balloon":"🎈","gwagon":"🚙","bentley":"🚘","riva":"🚤","daytona":"🏎️","jesko":"🏎️","privsub":"🤿","gto":"🏎️","global7500":"✈️","bbj":"✈️","explorer":"🛳️",
+  "chalet":"🏔️","napa":"🍇","tokyo":"🌃","alpine":"🏔️","mayfair":"🏛️","lakecomo":"🏞️","beverly":"🏡","monaco":"🌇","ranch":"🐄","hawaii":"🏝️"
 };
 
 const TITLES = [
@@ -853,7 +899,8 @@ let state = {
   auctionBid: null, // { lotId, epoch, amount } player's standing bid
   auctionEscrow: 0, // cash held for standing bid (refunded if lose)
   auctionHistory: [], // [{ epoch, lotId, status: 'sold'|'missed', price }]
-  auctionEpochBoost: 0, // testing: force-advance windows
+  auctionEpochBoost: 0, // testing: force-advance windows (solo only)
+  auctionPlayerName: "", // bidder name other players see
 
   industries: {
     online: {name:"Online",playerShare:0,entered:false,hostility:0,rivals:[
@@ -987,10 +1034,63 @@ let state = {
     {id:"chrysler",name:"Chrysler Building (Major Stake)",cost:150000000,value:150000000,multiple:false,category:"Real Estate",upkeep:0,influence:150},
     {id:"malibu",name:"Malibu Oceanfront Estate",cost:210000000,value:210000000,multiple:false,category:"Real Estate",upkeep:0,influence:173},
     {id:"naples",name:"Naples Waterfront Mega-Estate",cost:225000000,value:225000000,multiple:false,category:"Real Estate",upkeep:0,influence:180},
-    {id:"rolex",name:"Rolex Submariner",cost:14500,value:14500,multiple:false,category:"Other",upkeep:0,influence:4},
-    {id:"patek",name:"Patek Philippe Nautilus",cost:120000,value:120000,multiple:false,category:"Other",upkeep:0,influence:10},
+    {id:"rolex",name:"Rolex Submariner",cost:14500,value:14500,multiple:false,category:"Jewelry & Watches",upkeep:0,influence:4},
+    {id:"patek",name:"Patek Philippe Nautilus",cost:120000,value:120000,multiple:false,category:"Jewelry & Watches",upkeep:0,influence:10},
     {id:"goldbar",name:"1kg Gold Bar",cost:131000,value:131000,multiple:true,category:"Other",upkeep:0,influence:3},
-    {id:"diamond",name:"100ct Flawless Diamond",cost:18500000,value:18500000,multiple:false,category:"Other",upkeep:0,influence:73}
+    {id:"diamond",name:"100ct Flawless Diamond",cost:18500000,value:18500000,multiple:false,category:"Jewelry & Watches",upkeep:0,influence:73},
+    // ----- added treasures -----
+    {id:"banksy",name:"Street-Art Stencil Mural (Wall Section)",cost:1900000,value:1900000,multiple:false,category:"Art",upkeep:0,influence:26},
+    {id:"haring",name:"Keith Haring Untitled Canvas",cost:6500000,value:6500000,multiple:false,category:"Art",upkeep:0,influence:45},
+    {id:"kusama",name:"Yayoi Kusama Pumpkin Sculpture",cost:8000000,value:8000000,multiple:false,category:"Art",upkeep:0,influence:48},
+    {id:"greekstatue",name:"Ancient Greek Marble Statue",cost:30000000,value:30000000,multiple:false,category:"Art",upkeep:0,influence:70},
+    {id:"lichtenstein",name:"Roy Lichtenstein Pop Canvas",cost:45000000,value:45000000,multiple:false,category:"Art",upkeep:0,influence:58},
+    {id:"monet",name:"Claude Monet 'Water Lilies'",cost:74000000,value:74000000,multiple:false,category:"Art",upkeep:0,influence:75},
+    {id:"hockney",name:"David Hockney Pool Painting",cost:90000000,value:90000000,multiple:false,category:"Art",upkeep:0,influence:84},
+    {id:"klimt",name:"Gustav Klimt Golden Portrait",cost:108000000,value:108000000,multiple:false,category:"Art",upkeep:0,influence:95},
+    {id:"vangogh",name:"Vincent van Gogh Orchard Landscape",cost:117000000,value:117000000,multiple:false,category:"Art",upkeep:0,influence:100},
+    {id:"picasso",name:"Pablo Picasso Cubist Portrait",cost:140000000,value:140000000,multiple:false,category:"Art",upkeep:0,influence:112},
+    {id:"renaissance",name:"Renaissance Master Panel Painting",cost:450000000,value:450000000,multiple:false,category:"Art",upkeep:0,influence:220},
+    {id:"cybertruck",name:"Tesly Cybertruck",cost:100000,value:100000,multiple:false,category:"Vehicles",upkeep:10,influence:6},
+    {id:"balloon",name:"Private Hot Air Balloon",cost:150000,value:150000,multiple:false,category:"Vehicles",upkeep:15,influence:8},
+    {id:"gwagon",name:"Mercedes-AMG G 63",cost:180000,value:180000,multiple:false,category:"Vehicles",upkeep:30,influence:10},
+    {id:"bentley",name:"Bentley Continental GT",cost:300000,value:300000,multiple:false,category:"Vehicles",upkeep:45,influence:16},
+    {id:"riva",name:"Riva Aquarama Speedboat",cost:1200000,value:1200000,multiple:false,category:"Vehicles",upkeep:60,influence:25},
+    {id:"daytona",name:"Ferrari Daytona SP3",cost:2200000,value:2200000,multiple:false,category:"Vehicles",upkeep:110,influence:40},
+    {id:"jesko",name:"Koenigsegg Jesko",cost:3000000,value:3000000,multiple:false,category:"Vehicles",upkeep:130,influence:47},
+    {id:"privsub",name:"Private Leisure Submarine",cost:25000000,value:25000000,multiple:false,category:"Vehicles",upkeep:400,influence:75},
+    {id:"gto",name:"1962 Ferrari 250 GTO",cost:52000000,value:52000000,multiple:false,category:"Vehicles",upkeep:300,influence:98},
+    {id:"global7500",name:"Bombardier Global 7500",cost:78000000,value:78000000,multiple:false,category:"Vehicles",upkeep:1150,influence:115},
+    {id:"bbj",name:"Boeing Business Jet 737",cost:110000000,value:110000000,multiple:false,category:"Vehicles",upkeep:1600,influence:130},
+    {id:"explorer",name:"120m Expedition Explorer Yacht",cost:300000000,value:300000000,multiple:false,category:"Vehicles",upkeep:1800,influence:190},
+    {id:"chalet",name:"Aspen Ski Chalet",cost:28000000,value:28000000,multiple:false,category:"Real Estate",upkeep:0,influence:92},
+    {id:"napa",name:"Napa Valley Vineyard Estate",cost:40000000,value:40000000,multiple:false,category:"Real Estate",upkeep:0,influence:96},
+    {id:"tokyo",name:"Tokyo Skyline Penthouse",cost:45000000,value:45000000,multiple:false,category:"Real Estate",upkeep:0,influence:100},
+    {id:"alpine",name:"Swiss Alpine Estate",cost:60000000,value:60000000,multiple:false,category:"Real Estate",upkeep:0,influence:115},
+    {id:"mayfair",name:"London Mayfair Townhouse",cost:70000000,value:70000000,multiple:false,category:"Real Estate",upkeep:0,influence:120},
+    {id:"lakecomo",name:"Lake Como Villa",cost:95000000,value:95000000,multiple:false,category:"Real Estate",upkeep:0,influence:130},
+    {id:"beverly",name:"Beverly Hills Mega-Mansion",cost:150000000,value:150000000,multiple:false,category:"Real Estate",upkeep:0,influence:160},
+    {id:"monaco",name:"Monaco Harbor Penthouse",cost:300000000,value:300000000,multiple:false,category:"Real Estate",upkeep:0,influence:200},
+    {id:"ranch",name:"Texas Cattle Ranch (500,000 acres)",cost:340000000,value:340000000,multiple:false,category:"Real Estate",upkeep:0,influence:210},
+    {id:"hawaii",name:"Hawaiian Private Island",cost:600000000,value:600000000,multiple:false,category:"Real Estate",upkeep:0,influence:260},
+    {id:"royaloak",name:"Audemars Piguet Royal Oak",cost:85000,value:85000,multiple:false,category:"Jewelry & Watches",upkeep:0,influence:8},
+    {id:"richardmille",name:"Richard Mille Tourbillon",cost:1000000,value:1000000,multiple:false,category:"Jewelry & Watches",upkeep:0,influence:20},
+    {id:"emerald",name:"Graff Emerald Ring",cost:2800000,value:2800000,multiple:false,category:"Jewelry & Watches",upkeep:0,influence:30},
+    {id:"panthere",name:"Cartier Panthère Necklace",cost:4500000,value:4500000,multiple:false,category:"Jewelry & Watches",upkeep:0,influence:40},
+    {id:"grandmaster",name:"Patek Philippe Grandmaster Chime",cost:31000000,value:31000000,multiple:false,category:"Jewelry & Watches",upkeep:0,influence:85},
+    {id:"faberge",name:"Fabergé Imperial Egg",cost:33000000,value:33000000,multiple:false,category:"Jewelry & Watches",upkeep:0,influence:95},
+    {id:"pinkstar",name:"Pink Star Diamond (59.6 ct)",cost:71000000,value:71000000,multiple:false,category:"Jewelry & Watches",upkeep:0,influence:120},
+    {id:"dragoncard",name:"1st Edition Holo Fire-Dragon Card (Gem Mint)",cost:420000,value:420000,multiple:false,category:"Collectibles",upkeep:0,influence:12},
+    {id:"appl3one",name:"Appl3-1 Prototype Computer (Working)",cost:900000,value:900000,multiple:false,category:"Collectibles",upkeep:0,influence:18},
+    {id:"meteorite",name:"Lunar Meteorite Fragment",cost:2000000,value:2000000,multiple:false,category:"Collectibles",upkeep:0,influence:30},
+    {id:"declaration",name:"1823 Declaration of Independence Print",cost:4000000,value:4000000,multiple:false,category:"Collectibles",upkeep:0,influence:38},
+    {id:"comic1",name:"Golden Age Comic #1 (First Superhero)",cost:6000000,value:6000000,multiple:false,category:"Collectibles",upkeep:0,influence:45},
+    {id:"folio",name:"Shakespeare First Folio",cost:10000000,value:10000000,multiple:false,category:"Collectibles",upkeep:0,influence:50},
+    {id:"mantle",name:"1952 Topps Mickey Mantle Card",cost:12600000,value:12600000,multiple:false,category:"Collectibles",upkeep:0,influence:55},
+    {id:"strad",name:"Stradivarius Violin",cost:16000000,value:16000000,multiple:false,category:"Collectibles",upkeep:0,influence:58},
+    {id:"doubleeagle",name:"1933 Double Eagle Gold Coin",cost:18900000,value:18900000,multiple:false,category:"Collectibles",upkeep:0,influence:60},
+    {id:"ruthjersey",name:"Babe Ruth Game-Worn Jersey",cost:24000000,value:24000000,multiple:false,category:"Collectibles",upkeep:0,influence:70},
+    {id:"trexsk",name:"Museum-Grade T. Rex Skeleton",cost:32000000,value:32000000,multiple:false,category:"Collectibles",upkeep:0,influence:90},
+    {id:"gutenberg",name:"Gutenberg Bible",cost:35000000,value:35000000,multiple:false,category:"Collectibles",upkeep:0,influence:95}
   ]
 };
 
@@ -1654,7 +1754,7 @@ function showSpecialOfferModal(businessId) {
   document.getElementById("specialOfferDesc").textContent = offer.desc;
   const cost = getBusinessCost(b);
   const income = getBusinessIncome(b) || (b.baseIncome * (1 + b.level * 0.5) * 1.75);
-  document.getElementById("specialOfferStats").innerHTML =
+  document.getElementById("specialOfferStats").innerHTML = bizSceneImg(b) +
     `<strong>${b.name}</strong><br>Price: ${formatMoney(cost)}<br>Est. Income: ${formatMoney(income)}/sec<br>Influence: +${b.influence || 0}`;
   const buyBtn = document.getElementById("specialOfferBuyBtn");
   buyBtn.disabled = state.chequing < cost || state.isPaused;
@@ -1940,7 +2040,19 @@ function updateStockPrices() {
 
 function updateShowcase() {
   const char = CHARACTERS.find(c => c.id === state.selectedCharacter) || CHARACTERS[0];
-  document.getElementById("showcaseCharacter").textContent = char.emoji;
+  const charEl = document.getElementById("showcaseCharacter");
+  if (window.BTRArt) {
+    const nw = getNetWorth();
+    const tier = BTRArt.wealthTier(nw);
+    const key = char.id + ":" + tier;
+    if (charEl.dataset.key !== key) {
+      charEl.dataset.key = key;
+      charEl.innerHTML = `<img src="${BTRArt.characterURL(char.id, tier)}" alt="${char.name}">`;
+      const nextAt = [1e5, 1e7, 1e9, 1e12][tier];
+      const tierEl = document.getElementById("showcaseTier");
+      if (tierEl) tierEl.textContent = `Style: ${BTRArt.tierNames[tier]}` + (nextAt ? ` · next look at ${formatMoney(nextAt)} net worth` : " · top look unlocked");
+    }
+  } else charEl.textContent = char.emoji;
   const titleEl = document.getElementById("showcaseTitle");
   if (state.selectedTitle) {
     const t = TITLES.find(x => x.id === state.selectedTitle);
@@ -1950,9 +2062,14 @@ function updateShowcase() {
   const bgEl = document.getElementById("showcaseBg");
   if (state.selectedBackground) {
     const t = state.treasureCatalog.find(x => x.id === state.selectedBackground);
-    if (t && state.treasures.includes(t.id)) { bgEl.textContent = TREASURE_VISUALS[t.id] || "🏛️"; bgEl.classList.remove("empty"); }
-    else { state.selectedBackground = null; bgEl.textContent = "No background selected"; bgEl.classList.add("empty"); }
-  } else { bgEl.textContent = "No background selected"; bgEl.classList.add("empty"); }
+    if (t && state.treasures.includes(t.id)) {
+      if (window.BTRArt && BTRArt.hasEstateScene(t.id)) {
+        if (bgEl.dataset.key !== t.id) { bgEl.dataset.key = t.id; bgEl.textContent = ""; bgEl.style.backgroundImage = `url("${BTRArt.estateShowcaseURL(t.id)}")`; }
+        bgEl.classList.add("scene"); bgEl.classList.remove("empty");
+      } else { bgEl.dataset.key = ""; bgEl.style.backgroundImage = ""; bgEl.classList.remove("scene"); bgEl.textContent = TREASURE_VISUALS[t.id] || "🏛️"; bgEl.classList.remove("empty"); }
+    }
+    else { state.selectedBackground = null; bgEl.dataset.key = ""; bgEl.style.backgroundImage = ""; bgEl.classList.remove("scene"); bgEl.textContent = "No background selected"; bgEl.classList.add("empty"); }
+  } else { bgEl.dataset.key = ""; bgEl.style.backgroundImage = ""; bgEl.classList.remove("scene"); bgEl.textContent = "No background selected"; bgEl.classList.add("empty"); }
   const vehicleArea = document.getElementById("showcaseVehicleArea");
   if (state.selectedVehicle) {
     const t = state.treasureCatalog.find(x => x.id === state.selectedVehicle);
@@ -1968,7 +2085,9 @@ function openCharacterModal() {
   CHARACTERS.forEach(c => {
     const div = document.createElement("div");
     div.className = "modal-option" + (state.selectedCharacter === c.id ? " selected" : "");
-    div.innerHTML = `<span class="emoji">${c.emoji}</span><span>${c.name}</span>`;
+    div.innerHTML = window.BTRArt
+      ? `<img class="char-thumb" src="${BTRArt.characterURL(c.id, BTRArt.wealthTier(getNetWorth()))}" alt=""><span>${c.name}</span>`
+      : `<span class="emoji">${c.emoji}</span><span>${c.name}</span>`;
     div.onclick = () => { state.selectedCharacter = c.id; updateShowcase(); save(); closeModal("characterModal"); };
     container.appendChild(div);
   });
@@ -2733,115 +2852,232 @@ function renderPhilanthropy() {
 
 
 
-// ========== LIVE AUCTION (3-hour real-world slots) ==========
+// ========== LIVE AUCTION (3-hour windows, shared with other players through iCloud) ==========
+// Every player sees the same lot in each 3-hour window. In the iPhone app, bids are stored
+// in a shared iCloud (CloudKit) database: the highest bid across all players wins the lot,
+// and a sold lot never comes back. Without iCloud the auction runs in solo mode.
 const AUCTION_SLOT_MS = 3 * 60 * 60 * 1000; // 3 real hours
+const AUCTION_MIN_RAISE = 0.01; // each new bid must beat the top bid by 1% of the reserve
 
 const AUCTION_LOTS = [
   { id: "whitehouse", name: "The White House", emoji: "🏛️", category: "Real Estate", price: 4.5e11, desc: "1600 Pennsylvania Avenue. The most recognized residence on Earth. A once-in-a-civilization acquisition.", type: "treasure", treasureCategory: "Real Estate", influence: 500, upkeep: 250000 },
   { id: "pentagon", name: "The Pentagon", emoji: "⬡", category: "Real Estate", price: 3.2e11, desc: "The nerve center of American defense. Five sides, unmatched symbolism, and a footprint like no other.", type: "treasure", treasureCategory: "Real Estate", influence: 480, upkeep: 200000 },
   { id: "airforceone", name: "Air Force One (Decommissioned Airframe)", emoji: "✈️", category: "Vehicles", price: 8e10, desc: "A retired presidential airframe, fully restored for private operation. History with wings.", type: "treasure", treasureCategory: "Vehicles", influence: 220, upkeep: 50000 },
-  { id: "buckingham", name: "Buckingham Palace East Wing Lease", emoji: "🏰", category: "Real Estate", price: 2.8e11, desc: "A unprecedented long-term private lease on a wing of Buckingham Palace. Royalty adjacent.", type: "treasure", treasureCategory: "Real Estate", influence: 450, upkeep: 180000 },
+  { id: "buckingham", name: "Buckingham Palace East Wing Lease", emoji: "🏰", category: "Real Estate", price: 2.8e11, desc: "An unprecedented long-term private lease on a wing of Buckingham Palace. Royalty adjacent.", type: "treasure", treasureCategory: "Real Estate", influence: 450, upkeep: 180000 },
   { id: "versailles", name: "Château de Versailles Private Suite", emoji: "👑", category: "Real Estate", price: 1.9e11, desc: "Exclusive residential rights to a restored private suite within Versailles. Absolute opulence.", type: "treasure", treasureCategory: "Real Estate", influence: 400, upkeep: 120000 },
   { id: "yacht", name: "Superyacht 'Leviathan'", emoji: "🛥️", category: "Vehicles", price: 1.2e10, desc: "A 180-meter custom superyacht with helipad, submarine bay, and a crew of 80.", type: "treasure", treasureCategory: "Vehicles", influence: 180, upkeep: 80000 },
   { id: "monalisa", name: "Mona Lisa (Private Viewing Rights)", emoji: "🖼️", category: "Art", price: 9e10, desc: "Not ownership of the painting — permanent private viewing rights and a named gallery wing.", type: "treasure", treasureCategory: "Art", influence: 350, upkeep: 0 },
   { id: "spacexpad", name: "Private Launch Pad Lease", emoji: "🚀", category: "Other", price: 6e10, desc: "A dedicated coastal launch pad lease for private orbital access. The ultimate flex.", type: "treasure", treasureCategory: "Other", influence: 300, upkeep: 100000 },
   { id: "island", name: "Private Caribbean Island", emoji: "🏝️", category: "Real Estate", price: 2.5e10, desc: "A fully owned tropical island with airstrip, marina, and staff village.", type: "treasure", treasureCategory: "Real Estate", influence: 280, upkeep: 40000 },
-  { id: "f1team", name: "Formula 1 Team Stake", emoji: "🏎️", category: "Other", price: 3.5e10, desc: "A controlling minority stake in a current F1 constructor. Paddock access included.", type: "business", baseIncome: 450000, influence: 320 },
+  { id: "f1team", name: "Formula 1 Team Stake", emoji: "🏎️", category: "Business", price: 3.5e10, desc: "A controlling minority stake in a current F1 constructor. Paddock access included.", type: "business", baseIncome: 450000, influence: 320 },
   { id: "vineyard", name: "Bordeaux First-Growth Vineyard", emoji: "🍇", category: "Real Estate", price: 4e9, desc: "A classified growth estate in Bordeaux with centuries of provenance.", type: "treasure", treasureCategory: "Real Estate", influence: 120, upkeep: 15000 },
   { id: "skyscraper", name: "Manhattan Trophy Tower", emoji: "🏙️", category: "Real Estate", price: 7.5e10, desc: "A landmark midtown tower with your name on the crown lighting.", type: "treasure", treasureCategory: "Real Estate", influence: 260, upkeep: 90000 },
   { id: "submarine", name: "Private Deep-Sea Submersible", emoji: "🤿", category: "Vehicles", price: 1.5e9, desc: "A personal deep-diving submersible rated to 3,000 meters. Explore in silence.", type: "treasure", treasureCategory: "Vehicles", influence: 90, upkeep: 12000 },
-  { id: "studio", name: "Hollywood Major Studio Lot", emoji: "🎬", category: "Other", price: 5.5e10, desc: "A historic studio lot with sound stages, backlot, and a library of rights.", type: "business", baseIncome: 680000, influence: 340 },
-  { id: "diamond", name: "The Sovereign Diamond", emoji: "💎", category: "Other", price: 2.2e9, desc: "One of the largest flawless diamonds ever cut. Display-only. Pure trophy.", type: "treasure", treasureCategory: "Other", influence: 150, upkeep: 0 },
-  { id: "railroad", name: "Heritage Transcontinental Railroad", emoji: "🚂", category: "Other", price: 4.8e10, desc: "Controlling interest in a storied freight and passenger line.", type: "business", baseIncome: 520000, influence: 310, industry: "transport" },
+  { id: "studio", name: "Hollywood Major Studio Lot", emoji: "🎬", category: "Business", price: 5.5e10, desc: "A historic studio lot with sound stages, backlot, and a library of rights.", type: "business", baseIncome: 680000, influence: 340 },
+  { id: "diamond", name: "The Sovereign Diamond", emoji: "💎", category: "Jewelry & Watches", price: 2.2e9, desc: "One of the largest flawless diamonds ever cut. Display-only. Pure trophy.", type: "treasure", treasureCategory: "Jewelry & Watches", influence: 150, upkeep: 0 },
+  { id: "railroad", name: "Heritage Transcontinental Railroad", emoji: "🚂", category: "Business", price: 4.8e10, desc: "Controlling interest in a storied freight and passenger line.", type: "business", baseIncome: 520000, influence: 310, industry: "transport" },
   { id: "castle", name: "Scottish Highland Castle", emoji: "🏯", category: "Real Estate", price: 3.5e8, desc: "A restored 16th-century castle with loch frontage and a private clan tartan.", type: "treasure", treasureCategory: "Real Estate", influence: 95, upkeep: 8000 },
-  { id: "newspaper", name: "National Newspaper Group", emoji: "📰", category: "Other", price: 1.8e10, desc: "A major newspaper group with print and digital reach across the continent.", type: "business", baseIncome: 390000, influence: 280 },
+  { id: "newspaper", name: "National Newspaper Group", emoji: "📰", category: "Business", price: 1.8e10, desc: "A major newspaper group with print and digital reach across the continent.", type: "business", baseIncome: 390000, influence: 280 },
   { id: "stadium", name: "Pro Sports Stadium Naming Rights", emoji: "🏟️", category: "Other", price: 9e9, desc: "30-year naming rights to a flagship professional stadium.", type: "treasure", treasureCategory: "Other", influence: 200, upkeep: 25000 },
-  { id: "observatory", name: "Private Mountain Observatory", emoji: "🔭", category: "Other", price: 7e8, desc: "A high-altitude observatory with a research-grade telescope and guest suites.", type: "treasure", treasureCategory: "Other", influence: 110, upkeep: 5000 }
+  { id: "observatory", name: "Private Mountain Observatory", emoji: "🔭", category: "Other", price: 7e8, desc: "A high-altitude observatory with a research-grade telescope and guest suites.", type: "treasure", treasureCategory: "Other", influence: 110, upkeep: 5000 },
+  // ----- added lots -----
+  { id: "eiffel", name: "Eiffel Tower Summit Apartment", emoji: "🗼", category: "Real Estate", price: 1.5e11, desc: "The hidden apartment near the summit, restored and leased to you alone. Paris at your feet.", type: "treasure", treasureCategory: "Real Estate", influence: 380, upkeep: 60000 },
+  { id: "concorde", name: "Retired Supersonic Airliner", emoji: "🛫", category: "Vehicles", price: 4e9, desc: "A flight-ready supersonic jet, refitted as the fastest private cabin in the sky.", type: "treasure", treasureCategory: "Vehicles", influence: 160, upkeep: 30000 },
+  { id: "spaceshuttle", name: "Space Shuttle Orbiter (Display Rights)", emoji: "🛰️", category: "Other", price: 2e10, desc: "Permanent display rights to a flown orbiter, installed in your own hangar museum.", type: "treasure", treasureCategory: "Other", influence: 260, upkeep: 20000 },
+  { id: "trex", name: "Complete T. Rex Skeleton 'Sovereign'", emoji: "🦖", category: "Collectibles", price: 5e9, desc: "The most complete tyrannosaur ever unearthed. Ninety percent original bone.", type: "treasure", treasureCategory: "Collectibles", influence: 170, upkeep: 2000 },
+  { id: "crownjewel", name: "The Lost Sultan's Crown", emoji: "👑", category: "Jewelry & Watches", price: 8e9, desc: "A jeweled crown missing for two centuries, rediscovered in a private vault.", type: "treasure", treasureCategory: "Jewelry & Watches", influence: 190, upkeep: 0 },
+  { id: "zeppelin", name: "Luxury Airship 'Cloud Palace'", emoji: "🎈", category: "Vehicles", price: 6e9, desc: "A 240-meter airship with a ballroom, glass-floor lounge and twelve suites.", type: "treasure", treasureCategory: "Vehicles", influence: 175, upkeep: 45000 },
+  { id: "megayacht", name: "Gigayacht 'Poseidon' (250m)", emoji: "🛳️", category: "Vehicles", price: 3e10, desc: "The longest private yacht ever built: two helipads, a beach club and a cinema.", type: "treasure", treasureCategory: "Vehicles", influence: 240, upkeep: 150000 },
+  { id: "privatejet747", name: "Private 747 'Sky Palace'", emoji: "✈️", category: "Vehicles", price: 1.4e10, desc: "A jumbo jet with a master suite, boardroom and gold-trimmed staircase.", type: "treasure", treasureCategory: "Vehicles", influence: 210, upkeep: 90000 },
+  { id: "hypercar", name: "One-of-One Hypercar 'Aurora'", emoji: "🏎️", category: "Vehicles", price: 9e8, desc: "A single bespoke hypercar. 1,900 horsepower. Nobody else will ever drive one.", type: "treasure", treasureCategory: "Vehicles", influence: 100, upkeep: 8000 },
+  { id: "nfl", name: "Pro Football Franchise", emoji: "🏈", category: "Business", price: 6e10, desc: "A storied pro football team, its stadium lease and a waiting list for season tickets.", type: "business", baseIncome: 600000, influence: 360 },
+  { id: "soccer", name: "European Football Club", emoji: "⚽", category: "Business", price: 4e10, desc: "A top-flight club with a global fan base and a famous academy.", type: "business", baseIncome: 500000, influence: 330 },
+  { id: "casino", name: "Strip Casino Resort", emoji: "🎰", category: "Business", price: 2.5e10, desc: "A 3,000-room casino resort on the most famous strip in the desert.", type: "business", baseIncome: 450000, influence: 300 },
+  { id: "theme", name: "Global Theme Park Resort", emoji: "🎡", category: "Business", price: 7e10, desc: "Four parks, a castle, eleven hotels and millions of visitors a year.", type: "business", baseIncome: 750000, influence: 360 },
+  { id: "telecom", name: "National Satellite Network", emoji: "📡", category: "Business", price: 9e10, desc: "A constellation of satellites beaming internet to a whole continent.", type: "business", baseIncome: 900000, influence: 380, industry: "online" },
+  { id: "shipping", name: "Global Container Fleet", emoji: "🚢", category: "Business", price: 5e10, desc: "Eighty container ships on every major ocean route.", type: "business", baseIncome: 560000, influence: 330, industry: "transport" },
+  { id: "refinery", name: "Gulf Coast Mega-Refinery", emoji: "🛢️", category: "Business", price: 6.5e10, desc: "The largest refinery on the coast, running around the clock.", type: "business", baseIncome: 700000, influence: 340, industry: "oilgas" },
+  { id: "shipyard_navy", name: "Naval Shipyard Contract", emoji: "⚓", category: "Business", price: 8e10, desc: "A twenty-year contract to build and repair the navy's surface fleet.", type: "business", baseIncome: 820000, influence: 370, industry: "defense" },
+  { id: "tower_dubai", name: "Supertall Desert Tower", emoji: "🏙️", category: "Real Estate", price: 1.2e11, desc: "A kilometer-high tower with your name lit across the top floors.", type: "treasure", treasureCategory: "Real Estate", influence: 400, upkeep: 120000 },
+  { id: "skiresort", name: "Alpine Ski Resort (Whole Mountain)", emoji: "🎿", category: "Real Estate", price: 1.5e10, desc: "An entire mountain: lifts, chalets, runs and a private summit lodge.", type: "treasure", treasureCategory: "Real Estate", influence: 230, upkeep: 50000 },
+  { id: "privatecity", name: "Private Island Nation Charter", emoji: "🏝️", category: "Real Estate", price: 5e11, desc: "A chartered island city-state with its own skyline, port and flag. The rarest lot of all.", type: "treasure", treasureCategory: "Real Estate", influence: 600, upkeep: 300000 },
+  { id: "moonplot", name: "Lunar Landing Site Naming Rights", emoji: "🌕", category: "Other", price: 3e11, desc: "Your name on the next crewed landing site on the Moon. Forever.", type: "treasure", treasureCategory: "Other", influence: 520, upkeep: 0 },
+  { id: "satellite", name: "Personal Orbital Space Station", emoji: "🛰️", category: "Vehicles", price: 2.5e11, desc: "A private station in low orbit with four modules and a view of every sunrise.", type: "treasure", treasureCategory: "Vehicles", influence: 500, upkeep: 200000 },
+  { id: "faberge_set", name: "Complete Imperial Egg Collection", emoji: "🥚", category: "Art", price: 4e10, desc: "Every surviving imperial egg, reunited in one collection for the first time.", type: "treasure", treasureCategory: "Art", influence: 300, upkeep: 0 },
+  { id: "starrynight", name: "Post-Impressionist Night Sky Masterpiece", emoji: "🌌", category: "Art", price: 1.1e11, desc: "The swirling night-sky canvas every museum has tried to borrow.", type: "treasure", treasureCategory: "Art", influence: 360, upkeep: 0 },
+  { id: "goldreserve", name: "100 Tonnes of Gold Bullion", emoji: "🥇", category: "Other", price: 7e9, desc: "A sovereign-sized gold reserve, vaulted under a mountain in your name.", type: "treasure", treasureCategory: "Other", influence: 180, upkeep: 0 },
+  { id: "colosseum", name: "Ancient Amphitheater Gala Rights", emoji: "🏟️", category: "Other", price: 2e10, desc: "Exclusive rights to host one gala a year inside the ancient amphitheater.", type: "treasure", treasureCategory: "Other", influence: 270, upkeep: 0 }
 ];
 
+const MP = {
+  checked: false, available: false, reason: "Connecting…", playerId: null,
+  bids: {}, history: [], historyTo: null, lastHistory: 0, lastPoll: 0, busy: false, busyBid: false
+};
+
+function auctionHasBridge() {
+  try { return !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.auction); } catch (e) { return false; }
+}
+function mpCall(action, args) {
+  return window.webkit.messageHandlers.auction.postMessage(Object.assign({ action: action }, args || {}));
+}
 function getAuctionEpoch() {
-  return Math.floor(Date.now() / AUCTION_SLOT_MS) + (state.auctionEpochBoost || 0);
+  return Math.floor(Date.now() / AUCTION_SLOT_MS) + (MP.available ? 0 : (state.auctionEpochBoost || 0));
 }
-
-function getAuctionLotById(id) {
-  return AUCTION_LOTS.find(l => l.id === id) || null;
+function getAuctionLotById(id) { return AUCTION_LOTS.find(l => l.id === id) || null; }
+function auctionLotNumber(lot) { return lot ? AUCTION_LOTS.indexOf(lot) + 1 : 0; }
+function pickTopBid(bids) {
+  if (!bids || !bids.length) return null;
+  return bids.slice().sort((x, y) => (y.amount - x.amount) || ((x.created || 0) - (y.created || 0)))[0];
 }
+function isMyBid(b) { return !!b && (b.playerId === "me" || (!!MP.playerId && b.playerId === MP.playerId)); }
 
-function getAvailableAuctionLots() {
-  const bought = state.auctionPurchased || [];
-  return AUCTION_LOTS.filter(l => !bought.includes(l.id));
+// Bids for a window, including your own latest bid even if iCloud hasn't indexed it yet.
+function auctionBidsFor(epoch) {
+  if (!MP.available) {
+    const b = state.auctionBid;
+    return (b && b.epoch === epoch) ? [{ amount: b.amount, playerId: "me", playerName: "You", created: b.placedAt || 0 }] : [];
+  }
+  const list = (MP.bids[epoch] || []).slice();
+  const b = state.auctionBid;
+  if (b && b.mp && b.epoch === epoch && !list.some(x => x.playerId === MP.playerId && Math.abs(x.amount - b.amount) < 1)) {
+    list.push({ amount: b.amount, playerId: MP.playerId, playerName: state.auctionPlayerName || "You", created: b.placedAt || Date.now() });
+  }
+  return list.sort((x, y) => (y.amount - x.amount) || ((x.created || 0) - (y.created || 0)));
 }
+function auctionTopBid(epoch) { return pickTopBid(auctionBidsFor(epoch)); }
 
-// Rotation order among not-yet-purchased lots (stable)
-function pickLotForNewWindow(epoch) {
-  const avail = getAvailableAuctionLots();
-  if (!avail.length) return null;
-  // Prefer lots not recently shown: use epoch to index into full original order among available
-  const order = AUCTION_LOTS.map(l => l.id).filter(id => !((state.auctionPurchased || []).includes(id)));
+// Sales: the top bid of every closed window (online) or your own wins (solo).
+function getAuctionSales() {
+  if (!MP.available) {
+    return (state.auctionHistory || []).filter(h => h.status === "won" || h.status === "sold")
+      .map(h => ({ epoch: h.epoch, lotId: h.lotId, amount: h.price, playerId: "me", playerName: "You" }));
+  }
+  const cur = getAuctionEpoch(), byEpoch = {};
+  (MP.history || []).forEach(b => { if (b.epoch < cur) (byEpoch[b.epoch] = byEpoch[b.epoch] || []).push(b); });
+  return Object.keys(byEpoch).map(e => pickTopBid(byEpoch[e])).sort((x, y) => y.epoch - x.epoch);
+}
+function getSoldLotIds(beforeEpoch) {
+  if (!MP.available) {
+    const won = (state.auctionHistory || []).filter(h => h.status === "won" || h.status === "sold");
+    const known = new Set(won.map(h => h.lotId));
+    const set = new Set(won.filter(h => h.epoch < beforeEpoch).map(h => h.lotId));
+    (state.auctionPurchased || []).forEach(id => { if (!known.has(id)) set.add(id); }); // wins from older saves
+    return set;
+  }
+  return new Set(getAuctionSales().filter(s => s.epoch < beforeEpoch).map(s => s.lotId));
+}
+// The same lot for everyone: rotate through unsold lots by window number.
+function lotForEpoch(epoch, soldSet) {
+  const sold = soldSet || getSoldLotIds(epoch);
+  const order = AUCTION_LOTS.filter(l => !sold.has(l.id));
   if (!order.length) return null;
-  const id = order[((epoch % order.length) + order.length) % order.length];
-  return getAuctionLotById(id);
+  return order[((epoch % order.length) + order.length) % order.length];
+}
+function minNextBid(lot, top) {
+  return top ? Math.floor(top.amount + Math.max(1, lot.price * AUCTION_MIN_RAISE)) : lot.price;
 }
 
-function ensureAuctionWindow() {
-  if (!state.auctionPurchased) state.auctionPurchased = [];
+// ---------- iCloud sync ----------
+async function mpRefreshBids(epoch) {
+  MP.lastPoll = Date.now();
+  const r = await mpCall("bids", { epoch: epoch, limit: 25 });
+  MP.bids[epoch] = (r && r.bids) || [];
+  return MP.bids[epoch];
+}
+async function mpRefreshHistory(full) {
+  MP.lastHistory = Date.now();
+  const cur = Math.floor(Date.now() / AUCTION_SLOT_MS);
+  const fresh = full || MP.historyTo == null;
+  const from = fresh ? cur - 3000 : MP.historyTo; // ~1 year of windows
+  const r = await mpCall("bidsRange", { from: from, to: cur });
+  const keep = fresh ? [] : (MP.history || []).filter(b => b.epoch < from);
+  MP.history = keep.concat((r && r.bids) || []);
+  MP.historyTo = cur;
+}
+async function mpInit() {
+  if (!auctionHasBridge()) {
+    MP.checked = true; MP.available = false;
+    MP.reason = "Online bidding works in the iPhone app.";
+    renderAuctionIfOpen();
+    return;
+  }
+  try {
+    const s = await mpCall("status");
+    MP.playerId = s.playerId || null;
+    MP.available = !!s.available;
+    MP.reason = s.reason || "";
+    if (MP.available) {
+      await mpRefreshHistory(true);
+      await mpRefreshBids(getAuctionEpoch());
+    }
+  } catch (e) {
+    MP.available = false;
+    MP.reason = String((e && e.message) || e);
+  }
+  MP.checked = true;
+  settleAuctions();
+  fullUpdateUI();
+  renderAuctionIfOpen();
+}
+
+// ---------- settling a closed window ----------
+let _auctionSettling = false;
+async function settleAuctions() {
+  const bid = state.auctionBid;
+  if (_auctionSettling || !bid) return;
+  const cur = bid.mp ? Math.floor(Date.now() / AUCTION_SLOT_MS) : getAuctionEpoch();
+  if (bid.epoch >= cur) return;
+  _auctionSettling = true;
+  try {
+    const lot = getAuctionLotById(bid.lotId);
+    let won = true, top = null;
+    if (bid.mp) {
+      if (!MP.available) return; // wait until iCloud is reachable; escrow stays held
+      const r = await mpCall("bids", { epoch: bid.epoch, limit: 25 });
+      const list = (r && r.bids) || [];
+      if (!list.some(x => x.playerId === MP.playerId)) list.push({ amount: bid.amount, playerId: MP.playerId, playerName: "You", created: bid.placedAt || 0 });
+      top = pickTopBid(list);
+      won = !!top && top.playerId === MP.playerId;
+      if (MP.available) mpRefreshHistory(false).catch(() => {});
+    }
+    finishAuction(bid, lot, won, top);
+  } catch (e) {
+    console.warn("Auction settle failed", e);
+  } finally {
+    _auctionSettling = false;
+  }
+}
+function finishAuction(bid, lot, won, top) {
   if (!state.auctionHistory) state.auctionHistory = [];
-  const epoch = getAuctionEpoch();
-
-  // Settle any finished windows (may be multiple if player was away)
-  if (state.auctionWindow && state.auctionWindow.epoch != null && state.auctionWindow.epoch < epoch) {
-    for (let e = state.auctionWindow.epoch; e < epoch; e++) {
-      settleAuctionEpoch(e);
-    }
+  if (!state.auctionPurchased) state.auctionPurchased = [];
+  if (won && lot) {
+    const paid = bid.amount;
+    state.auctionEscrow = 0;
+    if (!state.auctionPurchased.includes(lot.id)) state.auctionPurchased.push(lot.id);
+    grantAuctionLot(lot, paid);
+    state.auctionHistory.unshift({ epoch: bid.epoch, lotId: lot.id, status: "won", price: paid });
+    showToast("🔨 Sold to you! " + lot.name + " for " + formatMoney(paid) + ".");
+  } else {
+    const refund = state.auctionEscrow || 0;
+    refundAuctionEscrow();
+    state.auctionHistory.unshift({ epoch: bid.epoch, lotId: bid.lotId, status: "lost", price: top ? top.amount : 0, winner: top ? top.playerName : "" });
+    showToast("Outbid on " + (lot ? lot.name : "the lot") + (top && top.playerName ? " by " + top.playerName : "") + ". " + formatMoney(refund) + " returned to Chequing.");
   }
-
-  // Open a locked window for current epoch if needed
-  if (!state.auctionWindow || state.auctionWindow.epoch !== epoch) {
-    const lot = pickLotForNewWindow(epoch);
-    state.auctionWindow = lot ? { epoch: epoch, lotId: lot.id } : { epoch: epoch, lotId: null };
-    // Safety: if a bid somehow wasn't settled, refund escrow
-    if (state.auctionBid && state.auctionBid.epoch !== epoch) {
-      refundAuctionEscrow();
-      state.auctionBid = null;
-    }
-  }
-  state.auctionSlotEpoch = epoch;
+  if (state.auctionHistory.length > 40) state.auctionHistory.length = 40;
+  state.auctionBid = null;
+  invalidateEconomyCache();
+  fullUpdateUI();
+  save(true);
+  renderAuctionIfOpen();
 }
-
 function refundAuctionEscrow() {
   if (state.auctionEscrow > 0) {
     state.chequing += state.auctionEscrow;
     state.auctionEscrow = 0;
   }
 }
-
-function settleAuctionEpoch(e) {
-  let lotId = null;
-  if (state.auctionWindow && state.auctionWindow.epoch === e) {
-    lotId = state.auctionWindow.lotId;
-  }
-  const bid = state.auctionBid;
-  const won = bid && bid.epoch === e && bid.lotId && (!lotId || bid.lotId === lotId);
-  const finalLotId = won ? bid.lotId : lotId;
-  const lot = finalLotId ? getAuctionLotById(finalLotId) : null;
-
-  if (won && lot) {
-    // Funds already in escrow — consume escrow, grant item
-    const paid = bid.amount;
-    state.auctionEscrow = 0;
-    if (!state.auctionPurchased.includes(lot.id)) state.auctionPurchased.push(lot.id);
-    grantAuctionLot(lot, paid);
-    state.auctionHistory.unshift({ epoch: e, lotId: lot.id, status: "sold", price: paid });
-  } else {
-    // Lost / no bid / outbid later — refund any escrow
-    refundAuctionEscrow();
-    if (lot && !state.auctionPurchased.includes(lot.id)) {
-      state.auctionHistory.unshift({ epoch: e, lotId: lot.id, status: "missed", price: lot.price });
-    }
-  }
-  if (state.auctionHistory.length > 30) state.auctionHistory.length = 30;
-  if (state.auctionBid && state.auctionBid.epoch === e) state.auctionBid = null;
-}
+// Kept for old callers; the window is now derived from the clock.
+function ensureAuctionWindow() { settleAuctions(); }
 
 function grantAuctionLot(lot, paid) {
   if (lot.type === "business") {
@@ -2849,313 +3085,322 @@ function grantAuctionLot(lot, paid) {
     if (exists) return;
     const nextId = Math.max(...state.businesses.map(b => b.id), 200) + 1;
     state.businesses.push({
-      id: nextId,
-      name: lot.name,
-      emoji: lot.emoji || "🏢",
-      baseCost: paid || lot.price,
-      baseIncome: lot.baseIncome || 100000,
-      influence: lot.influence || 200,
-      owned: true,
-      level: 5,
-      upgrades: [1, 1],
-      employees: 0,
-      hasManager: true,
-      hasPermit: true,
-      type: "established",
-      fromAuction: true,
-      fromAuctionId: lot.id,
-      industry: lot.industry,
+      id: nextId, name: lot.name, emoji: lot.emoji || "🏢",
+      baseCost: paid || lot.price, baseIncome: lot.baseIncome || 100000, influence: lot.influence || 200,
+      owned: true, level: 5, upgrades: [1, 1], employees: 0, hasManager: true, hasPermit: true,
+      type: "established", fromAuction: true, fromAuctionId: lot.id, industry: lot.industry,
       invested: paid || lot.price
     });
+    if (lot.industry) updateIndustryShare(lot.industry);
   } else {
     const tid = "auction_" + lot.id;
     let t = state.treasureCatalog.find(x => x.id === tid);
     if (!t) {
-      t = {
-        id: tid,
-        name: lot.name,
-        cost: paid || lot.price,
-        value: paid || lot.price,
-        multiple: false,
-        category: lot.treasureCategory || "Other",
-        upkeep: lot.upkeep || 0,
-        influence: lot.influence || 50
-      };
+      t = { id: tid, name: lot.name, cost: paid || lot.price, value: paid || lot.price, multiple: false,
+        category: lot.treasureCategory || "Other", upkeep: lot.upkeep || 0, influence: lot.influence || 50 };
       state.treasureCatalog.push(t);
     }
     if (!state.treasures.includes(tid)) state.treasures.push(tid);
   }
 }
 
-function placeAuctionBid() {
-  if (state.isPaused) return;
-  ensureAuctionWindow();
+// ---------- bidding ----------
+async function placeAuctionBid(quick) {
+  if (state.isPaused || MP.busyBid) return;
+  await settleAuctions();
   const epoch = getAuctionEpoch();
-  const w = state.auctionWindow;
-  if (!w || !w.lotId || w.epoch !== epoch) {
-    alert("No active lot to bid on.");
+  if (MP.available) {
+    MP.busyBid = true; renderAuction();
+    try {
+      if (MP.historyTo !== Math.floor(Date.now() / AUCTION_SLOT_MS)) await mpRefreshHistory(false);
+      await mpRefreshBids(epoch);
+    } catch (e) { /* bid with what we have */ }
+    MP.busyBid = false;
+  }
+  const lot = lotForEpoch(epoch);
+  if (!lot) { alert("Every lot has sold. Check back after new lots are added."); renderAuction(); return; }
+  const top = auctionTopBid(epoch);
+  if (top && isMyBid(top)) { alert("You're already the top bidder at " + formatMoney(top.amount) + "."); renderAuction(); return; }
+  const minBid = minNextBid(lot, top);
+  let amount;
+  if (quick === "min") amount = minBid;
+  else if (typeof quick === "number") amount = Math.max(minBid, Math.floor((top ? top.amount : lot.price) * (1 + quick)));
+  else {
+    const input = document.getElementById("auctionBidInput");
+    amount = Math.floor(Number(input && input.value) || 0);
+  }
+  if (!(amount >= minBid)) { alert("The minimum bid right now is " + formatMoney(minBid) + "."); renderAuction(); return; }
+  const mine = (state.auctionBid && state.auctionBid.epoch === epoch) ? state.auctionBid : null;
+  const held = mine ? (state.auctionEscrow || 0) : 0;
+  const need = amount - held;
+  if (need > state.chequing) {
+    alert("Not enough cash in Chequing. You need " + formatMoney(need) + " more to hold this bid in escrow.");
+    renderAuction();
     return;
   }
-  if ((state.auctionPurchased || []).includes(w.lotId)) {
-    alert("This lot has already sold.");
+  if (MP.available && !(state.auctionPlayerName || "").trim()) {
+    alert("Pick a bidder name first, so other players know who they're up against.");
+    const n = document.getElementById("auctionNameInput");
+    if (n) n.focus();
     return;
   }
-  const lot = getAuctionLotById(w.lotId);
-  if (!lot) return;
-
-  const input = document.getElementById("auctionBidInput");
-  let amount = Math.floor(Number(input && input.value) || 0);
-  const currentBid = (state.auctionBid && state.auctionBid.lotId === lot.id && state.auctionBid.epoch === epoch)
-    ? state.auctionBid.amount : 0;
-  const minBid = currentBid > 0
-    ? currentBid + Math.max(1, Math.floor(lot.price * 0.01))
-    : lot.price;
-
-  if (amount < minBid) {
-    alert("Minimum bid is " + formatMoney(minBid) + ".");
-    return;
+  state.chequing -= need;
+  state.auctionEscrow = held + need;
+  if (MP.available) {
+    MP.busyBid = true; renderAuction();
+    try {
+      await mpCall("placeBid", { epoch: epoch, lotId: lot.id, amount: amount, playerName: state.auctionPlayerName.trim().slice(0, 24) });
+      state.auctionBid = { epoch: epoch, lotId: lot.id, amount: amount, mp: true, placedAt: Date.now() };
+      showToast("Bid placed: " + formatMoney(amount) + " on " + lot.name + ".");
+      try { await mpRefreshBids(epoch); } catch (e) {}
+    } catch (e) {
+      state.chequing += need;
+      state.auctionEscrow = held;
+      alert("Your bid didn't go through: " + ((e && e.message) || e));
+    } finally {
+      MP.busyBid = false;
+    }
+  } else {
+    state.auctionBid = { epoch: epoch, lotId: lot.id, amount: amount, mp: false, placedAt: Date.now() };
+    showToast("Bid placed: " + formatMoney(amount) + " on " + lot.name + ".");
   }
-
-  // Escrow: only pull the additional amount needed from checking
-  const alreadyHeld = state.auctionEscrow || 0;
-  const need = amount - alreadyHeld;
-  if (need > 0 && state.chequing < need) {
-    alert("Not enough cash. Need " + formatMoney(need) + " more to place this bid in escrow.");
-    return;
-  }
-  if (need > 0) {
-    state.chequing -= need;
-    state.auctionEscrow = alreadyHeld + need;
-  } else if (need < 0) {
-    // Shouldn't lower bids, but if so refund difference
-    state.chequing += (-need);
-    state.auctionEscrow = amount;
-  }
-
-  state.auctionBid = { lotId: lot.id, epoch: epoch, amount: amount };
-  save();
-  alert("Bid locked in escrow: " + formatMoney(amount) + ". Funds are held until the auction closes. Bids cannot be withdrawn.");
-  renderAuction();
+  window._auctionInputDirty = false;
+  save(true);
   fullUpdateUI();
+  renderAuction();
+}
+function saveAuctionName() {
+  const n = document.getElementById("auctionNameInput");
+  const v = ((n && n.value) || "").trim().slice(0, 24);
+  if (!v) { alert("Enter a name other players will see."); return; }
+  state.auctionPlayerName = v;
+  save(true);
+  showToast("Bidder name saved: " + v);
+  renderAuction();
 }
 
 function forceNextAuctionWindow() {
-  // Testing helper: close current window immediately and open the next
-  ensureAuctionWindow();
+  if (MP.available) { alert("This testing button is off while you're bidding online, because every player shares the same clock."); return; }
   state.auctionEpochBoost = (state.auctionEpochBoost || 0) + 1;
-  ensureAuctionWindow();
+  settleAuctions();
   fullUpdateUI();
   save();
-  if (document.getElementById("page-auction") && document.getElementById("page-auction").classList.contains("active")) {
-    renderAuction();
-  }
-  alert("Auction window advanced. Previous lot settled (sold if you had a bid + cash, otherwise missed).");
+  renderAuctionIfOpen();
+  alert("Auction window advanced. If you had a bid, you won the lot (solo mode).");
 }
 
+// ---------- rendering ----------
 function formatAuctionTime(ms) {
   if (ms < 0) ms = 0;
-  const h = Math.floor(ms / 3600000);
-  const m = Math.floor((ms % 3600000) / 60000);
-  const s = Math.floor((ms % 60000) / 1000);
-  return h + "h " + m + "m " + s + "s";
+  const h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000), s = Math.floor((ms % 60000) / 1000);
+  return (h ? h + "h " : "") + m + "m " + s + "s";
 }
-
-function getHistoryStatus(lotId, epochOffset) {
-  // epochOffset: 1 = previous slot, etc.
-  const epoch = getAuctionEpoch() - epochOffset;
-  const h = (state.auctionHistory || []).find(x => x.epoch === epoch);
-  if (h) return h;
-  // Fallback: if purchased, sold; else missed
-  if ((state.auctionPurchased || []).includes(lotId)) return { status: "sold", price: null };
-  return { status: "missed", price: null };
+function auctionLotImg(lot, cls) {
+  if (lot && window.BTRArt && BTRArt.hasLotScene(lot.id)) return '<img class="' + (cls || "lot-img") + '" src="' + BTRArt.lotURL(lot.id) + '" alt="">';
+  return '<div class="' + (cls || "lot-img") + ' lot-emoji">' + ((lot && lot.emoji) || "🏛️") + "</div>";
 }
-
-function updateAuctionCountdown() {
-  ensureAuctionWindow();
-  const epoch = getAuctionEpoch();
-  if (window._auctionRenderedEpoch !== epoch) {
-    renderAuction();
-    return;
-  }
-  const el = document.getElementById("auctionCountdown");
-  if (el) {
-    const remaining = (epoch + 1) * AUCTION_SLOT_MS - Date.now();
-    el.textContent = formatAuctionTime(remaining);
-  }
+function auctionLotPerks(lot) {
+  const bits = [];
+  if (lot.type === "business") bits.push("Business · " + formatMoney(lot.baseIncome * 3.5 * 1.28 * 1.15 * 1.75 * state.prestigeMultiplier) + "/sec");
+  else bits.push(lot.treasureCategory || lot.category);
+  bits.push("+" + lot.influence + " Influence");
+  if (lot.upkeep) bits.push("Upkeep " + formatMoney(lot.upkeep) + "/sec");
+  return bits.join(" · ");
 }
-
-function auctionBrowse(dir) {
-  const slides = document.querySelectorAll("#auctionTrack .auction-slide");
-  if (!slides.length) return;
-  if (window._auctionViewIndex == null) window._auctionViewIndex = 9; // live is middle of 19
-  window._auctionViewIndex = Math.max(0, Math.min(slides.length - 1, window._auctionViewIndex + dir));
-  applyAuctionTrackTransform();
+function isPageActive(name) {
+  const el = document.getElementById("page-" + name);
+  return !!(el && el.classList.contains("active"));
 }
-
-function applyAuctionTrackTransform() {
-  const track = document.getElementById("auctionTrack");
-  const slides = document.querySelectorAll("#auctionTrack .auction-slide");
-  if (!track || !slides.length) return;
-  const idx = window._auctionViewIndex || 0;
-  track.style.transform = "translateX(-" + (idx * 100) + "%)";
-  const prev = document.getElementById("auctionPrevBtn");
-  const next = document.getElementById("auctionNextBtn");
-  if (prev) prev.disabled = idx <= 0;
-  if (next) next.disabled = idx >= slides.length - 1;
-  const label = document.getElementById("auctionPosLabel");
-  if (label && slides[idx]) {
-    const kind = slides[idx].getAttribute("data-kind") || "";
-    const n = slides[idx].getAttribute("data-label") || "";
-    label.textContent = n + (kind ? " · " + kind : "");
-  }
-}
-
-function buildAuctionLuxCard(opts) {
-  const { kind, lot, statusText, statusColor, remaining, isLive, bid, minBid, inputVal, isSold, hasBid } = opts;
-  let body = "";
-  if (isLive && lot) {
-    if (isSold) {
-      body = `<div class="lux-status" style="color:#86efac;">Item Sold — next lot when this window ends</div>`;
-    } else if (hasBid) {
-      body = `
-        <div class="lux-status" style="color:#fbbf24;">Your bid: ${formatMoney(bid.amount)} (held in escrow)</div>
-        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:300px;">
-          <input id="auctionBidInput" type="number" min="${minBid}" step="1" placeholder="Raise to…" value="${inputVal}">
-          <button class="buy-btn" style="width:100%;padding:12px;background:linear-gradient(135deg,#b45309,#fbbf24);color:#0f172a;font-weight:800;border:none;" onclick="placeAuctionBid()">Raise Bid</button>
-        </div>
-        <div class="small" style="color:#94a3b8;margin-top:8px;">Funds held in escrow. Bids cannot be withdrawn.</div>`;
-    } else {
-      body = `
-        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:300px;">
-          <input id="auctionBidInput" type="number" min="${minBid}" step="1" value="${inputVal}">
-          <button class="buy-btn" style="width:100%;padding:12px;background:linear-gradient(135deg,#b45309,#fbbf24);color:#0f172a;font-weight:800;border:none;"
-            onclick="placeAuctionBid()" ${state.isPaused ? "disabled" : ""}>Place Bid</button>
-        </div>
-        <div class="small" style="color:#94a3b8;margin-top:8px;">Min ${formatMoney(minBid)}. Bid held in escrow until close.</div>`;
-    }
-  } else {
-    body = `<div class="lux-status" style="color:${statusColor || "#94a3b8"}">${statusText || ""}</div>`;
-  }
-
-  const tag = isLive ? "Now Bidding" : (kind === "past" ? "Recent" : "Upcoming");
-  const cls = "auction-lux " + (isLive ? "is-live" : (kind === "past" ? "is-past" : "is-future"));
-  if (!lot) {
-    return `<div class="${cls}"><div class="lux-name">—</div></div>`;
-  }
-  return `
-    <div class="${cls}">
-      <div class="lux-emoji">${lot.emoji || "🏛️"}</div>
-      <div class="lux-tag">${tag}</div>
-      <div class="lux-name">${lot.name}</div>
-      <div class="lux-desc">${lot.desc || ""}</div>
-      <div class="lux-price">${isLive ? "Reserve " : ""}${formatMoney(lot.price)}</div>
-      <div class="lux-meta">${lot.category}${isLive ? ' · Closes in <span id="auctionCountdown">' + formatAuctionTime(remaining || 0) + "</span>" : ""}</div>
-      ${body}
-    </div>`;
-}
+function renderAuctionIfOpen() { if (isPageActive("auction")) renderAuction(); }
 
 function renderAuction() {
-  ensureAuctionWindow();
+  const live = document.getElementById("auctionLive");
+  if (!live) return;
   const epoch = getAuctionEpoch();
   window._auctionRenderedEpoch = epoch;
-  const remaining = (epoch + 1) * AUCTION_SLOT_MS - Date.now();
-  const w = state.auctionWindow;
-  const liveLot = w && w.lotId ? getAuctionLotById(w.lotId) : null;
-  const bought = state.auctionPurchased || [];
-  const bid = state.auctionBid;
+  const remaining = (Math.floor(Date.now() / AUCTION_SLOT_MS) + 1) * AUCTION_SLOT_MS - Date.now();
+  const soldBefore = getSoldLotIds(epoch);
+  const lot = lotForEpoch(epoch, soldBefore);
+  const bids = auctionBidsFor(epoch);
+  const top = pickTopBid(bids);
 
+  // mode pill
+  const pill = document.getElementById("auctionModePill");
+  if (pill) {
+    if (MP.available) { pill.className = "mode-pill online"; pill.textContent = "🌐 Live with other players"; }
+    else if (!MP.checked) { pill.className = "mode-pill"; pill.textContent = "Connecting…"; }
+    else { pill.className = "mode-pill solo"; pill.textContent = "Solo mode"; }
+  }
+  const modeNote = document.getElementById("auctionModeNote");
+  if (modeNote) modeNote.textContent = MP.available
+    ? "Everyone sees this lot. Highest bid across all players when the clock runs out wins it, and it never comes back."
+    : (MP.checked ? (MP.reason || "Playing solo.") + " You're bidding against the reserve only." : "");
+
+  // keep what the player is typing
   const prevInput = document.getElementById("auctionBidInput");
-  const prevVal = prevInput ? prevInput.value : null;
+  const prevVal = prevInput && window._auctionInputDirty ? prevInput.value : null;
   const hadFocus = prevInput && document.activeElement === prevInput;
 
-  const track = document.getElementById("auctionTrack");
-  if (!track) return;
-  track.innerHTML = "";
-
-  // 9 past + 1 live + 9 future = 19 slides; live at index 9
-  const slides = [];
-
-  for (let i = 9; i >= 1; i--) {
-    const e = epoch - i;
-    const hist = (state.auctionHistory || []).find(h => h.epoch === e);
-    let lot = null;
-    let statusText = "Item Missed";
-    let statusColor = "#fca5a5";
-    if (hist) {
-      lot = getAuctionLotById(hist.lotId);
-      if (hist.status === "sold") {
-        statusText = "Item Sold" + (hist.price ? " · " + formatMoney(hist.price) : "");
-        statusColor = "#86efac";
-      } else {
-        statusText = "Item Missed";
-        statusColor = "#fca5a5";
-      }
-    } else {
-      lot = pickLotForNewWindow(e);
-      statusText = "Item Missed";
-      statusColor = "#fca5a5";
+  if (!lot) {
+    live.innerHTML = '<div class="auction-lux"><div class="lux-name">Every lot has sold</div><div class="lux-desc">New lots will appear in a future update.</div></div>';
+  } else {
+    const mineTop = top && isMyBid(top);
+    const myBid = state.auctionBid && state.auctionBid.epoch === epoch ? state.auctionBid : null;
+    const minBid = minNextBid(lot, top);
+    const closing = remaining < 10 * 60 * 1000;
+    let status;
+    if (!top) status = '<div class="lux-status" style="color:#cbd5e1;">No bids yet — open at the reserve</div>';
+    else if (mineTop) status = '<div class="lux-status" style="color:#86efac;">You\'re winning at ' + formatMoney(top.amount) + "</div>";
+    else if (myBid) status = '<div class="lux-status" style="color:#fca5a5;">Outbid by ' + escHtml(top.playerName || "another player") + " — raise to stay in</div>";
+    else status = '<div class="lux-status" style="color:#fbbf24;">High bid ' + formatMoney(top.amount) + " · " + escHtml(top.playerName || "another player") + "</div>";
+    const disabled = (state.isPaused || MP.busyBid || mineTop) ? "disabled" : "";
+    const quick = [["min", "Min bid"], [0.05, "+5%"], [0.10, "+10%"], [0.25, "+25%"]].map(([q, label]) => {
+      const amt = q === "min" ? minBid : Math.max(minBid, Math.floor((top ? top.amount : lot.price) * (1 + q)));
+      const cant = amt - (myBid ? (state.auctionEscrow || 0) : 0) > state.chequing;
+      return '<button class="quick-bid" ' + (disabled || (cant ? "disabled" : "")) + ' onclick="placeAuctionBid(' + (q === "min" ? "'min'" : q) + ')"><span>' + label + "</span><b>" + formatMoney(amt) + "</b></button>";
+    }).join("");
+    live.innerHTML =
+      '<div class="auction-lux is-live">' +
+        auctionLotImg(lot) +
+        '<div class="lux-tag">Now bidding · Lot ' + auctionLotNumber(lot) + " of " + AUCTION_LOTS.length + "</div>" +
+        '<div class="lux-name">' + escHtml(lot.name) + "</div>" +
+        '<div class="lux-desc">' + escHtml(lot.desc || "") + "</div>" +
+        '<div class="lux-meta">' + auctionLotPerks(lot) + "</div>" +
+        '<div class="lux-grid">' +
+          '<div><span>Reserve</span><b>' + formatMoney(lot.price) + "</b></div>" +
+          '<div><span>High bid</span><b>' + (top ? formatMoney(top.amount) : "—") + "</b></div>" +
+          '<div><span>Bids</span><b>' + bids.length + "</b></div>" +
+          '<div class="' + (closing ? "closing" : "") + '"><span>' + (closing ? "Closing soon" : "Closes in") + '</span><b id="auctionCountdown">' + formatAuctionTime(remaining) + "</b></div>" +
+        "</div>" +
+        status +
+        '<div class="quick-row">' + quick + "</div>" +
+        '<div class="custom-bid">' +
+          '<input id="auctionBidInput" type="number" inputmode="numeric" min="' + minBid + '" step="1" placeholder="Custom amount" oninput="window._auctionInputDirty=true">' +
+          '<button class="buy-btn gold-btn" ' + disabled + ' onclick="placeAuctionBid()">' + (MP.busyBid ? "Sending…" : "Bid") + "</button>" +
+        "</div>" +
+        '<div class="small" style="color:#94a3b8;margin-top:8px;">' +
+          (myBid ? "Held in escrow: " + formatMoney(state.auctionEscrow || 0) + ". " : "") +
+          "Bids come out of Chequing and are held until the clock runs out. If you don't win, it all comes back." +
+        "</div>" +
+      "</div>";
+    if (prevVal != null) {
+      const inp = document.getElementById("auctionBidInput");
+      if (inp) { inp.value = prevVal; if (hadFocus) { inp.focus(); try { inp.setSelectionRange(prevVal.length, prevVal.length); } catch (e) {} } }
     }
-    slides.push({
-      kind: "past",
-      label: "Past " + i,
-      html: buildAuctionLuxCard({ kind: "past", lot, statusText, statusColor, isLive: false })
-    });
   }
 
-  const isSold = liveLot && bought.includes(liveLot.id);
-  const hasBid = bid && liveLot && bid.lotId === liveLot.id && bid.epoch === epoch;
-  const minBid = hasBid ? bid.amount + Math.max(1, Math.floor(liveLot.price * 0.01)) : (liveLot ? liveLot.price : 0);
-  const inputVal = prevVal != null && prevVal !== "" ? prevVal : minBid;
-  slides.push({
-    kind: "live",
-    label: "Live",
-    html: buildAuctionLuxCard({
-      kind: "live", lot: liveLot, isLive: true, remaining, bid, minBid, inputVal, isSold, hasBid
-    })
-  });
-
-  for (let i = 1; i <= 9; i++) {
-    const e = epoch + i;
-    const lotF = pickLotForNewWindow(e);
-    const opensIn = e * AUCTION_SLOT_MS - Date.now();
-    slides.push({
-      kind: "future",
-      label: "Next " + i,
-      html: buildAuctionLuxCard({
-        kind: "future",
-        lot: lotF,
-        isLive: false,
-        statusText: "Not for sale yet · Opens in " + formatAuctionTime(opensIn),
-        statusColor: "#94a3b8"
-      })
-    });
+  // bid feed
+  const feed = document.getElementById("auctionBids");
+  if (feed) {
+    feed.innerHTML = bids.length ? bids.slice(0, 10).map((b, i) =>
+      '<div class="bid-row' + (isMyBid(b) ? " mine" : "") + '"><span class="bid-rank">' + (i === 0 ? "👑" : "#" + (i + 1)) + "</span>" +
+      '<span class="bid-name">' + escHtml(isMyBid(b) ? (state.auctionPlayerName || "You") + " (you)" : (b.playerName || "Player")) + "</span>" +
+      '<span class="bid-amt">' + formatMoney(b.amount) + "</span></div>").join("")
+      : '<div class="small">No bids on this lot yet.' + (MP.available ? " Be the first — other players will see your name." : "") + "</div>";
   }
 
-  slides.forEach((s) => {
-    const div = document.createElement("div");
-    div.className = "auction-slide";
-    div.setAttribute("data-kind", s.kind);
-    div.setAttribute("data-label", s.label);
-    div.innerHTML = s.html;
-    track.appendChild(div);
-  });
-
-  // Default to live slide (index 9) unless user was browsing
-  if (window._auctionViewIndex == null || window._auctionViewIndex < 0 || window._auctionViewIndex >= slides.length) {
-    window._auctionViewIndex = 9;
+  // upcoming
+  const up = document.getElementById("auctionUpcoming");
+  if (up) {
+    const curReal = Math.floor(Date.now() / AUCTION_SLOT_MS);
+    let html = "";
+    for (let i = 1; i <= 6; i++) {
+      const l = lotForEpoch(epoch + i, soldBefore);
+      if (!l) break;
+      const opensIn = (curReal + i) * AUCTION_SLOT_MS - Date.now();
+      html += '<div class="lot-row">' + auctionLotImg(l, "lot-thumb") + '<div class="lot-row-text"><b>' + escHtml(l.name) + '</b><span>Reserve ' + formatMoney(l.price) + " · opens in " + formatAuctionTime(opensIn) + "</span></div></div>";
+    }
+    up.innerHTML = html || '<div class="small">Nothing else is scheduled.</div>';
   }
-  applyAuctionTrackTransform();
 
-  if (hadFocus) {
-    const inp = document.getElementById("auctionBidInput");
-    if (inp) {
-      inp.focus();
-      const len = String(inp.value || "").length;
-      try { inp.setSelectionRange(len, len); } catch (err) {}
+  // results
+  const res = document.getElementById("auctionResults");
+  if (res) {
+    const sales = getAuctionSales();
+    const hist = state.auctionHistory || [];
+    let html = "";
+    for (let i = 1; i <= 8; i++) {
+      const e = epoch - i;
+      const sale = sales.find(s => s.epoch === e);
+      const mineH = hist.find(h => h.epoch === e);
+      const l = sale ? getAuctionLotById(sale.lotId) : (mineH ? getAuctionLotById(mineH.lotId) : lotForEpoch(e));
+      if (!l) continue;
+      let line;
+      if (sale && isMyBid(sale)) line = '<span style="color:#16a34a;font-weight:700;">You won · ' + formatMoney(sale.amount) + "</span>";
+      else if (mineH && mineH.status === "won") line = '<span style="color:#16a34a;font-weight:700;">You won · ' + formatMoney(mineH.price) + "</span>";
+      else if (sale) line = "Sold to <b>" + escHtml(sale.playerName || "a player") + "</b> · " + formatMoney(sale.amount);
+      else line = '<span style="color:#94a3b8;">No bids — the lot goes back in the rotation</span>';
+      html += '<div class="lot-row">' + auctionLotImg(l, "lot-thumb") + '<div class="lot-row-text"><b>' + escHtml(l.name) + "</b><span>" + line + "</span></div></div>";
+    }
+    res.innerHTML = html || '<div class="small">No closed auctions yet.</div>';
+  }
+
+  // paddle
+  const paddle = document.getElementById("auctionPaddle");
+  if (paddle) {
+    const sold = getSoldLotIds(epoch + 1);
+    const wins = (state.auctionPurchased || []).length;
+    const nameInput = document.getElementById("auctionNameInput");
+    const typingName = nameInput && document.activeElement === nameInput;
+    if (!typingName) {
+      paddle.innerHTML =
+        '<div class="small" style="margin-bottom:8px;">Other players see this name next to your bids.</div>' +
+        '<div style="display:flex;gap:8px;">' +
+          '<input id="auctionNameInput" type="text" maxlength="24" placeholder="Bidder name" value="' + escHtml(state.auctionPlayerName || "") + '" style="margin:0;">' +
+          '<button class="buy-btn" onclick="saveAuctionName()">Save</button>' +
+        "</div>" +
+        '<div class="small" style="margin-top:10px;">Lots you\'ve won: <b>' + wins + "</b> · Unsold lots left: <b>" + (AUCTION_LOTS.length - sold.size) + " of " + AUCTION_LOTS.length + "</b></div>";
     }
   }
 }
+let _lastAuctionCountdown = 0;
+function updateAuctionCountdown() {
+  const epoch = getAuctionEpoch();
+  if (window._auctionRenderedEpoch !== epoch) { renderAuction(); return; }
+  const el = document.getElementById("auctionCountdown");
+  if (el) el.textContent = formatAuctionTime((Math.floor(Date.now() / AUCTION_SLOT_MS) + 1) * AUCTION_SLOT_MS - Date.now());
+}
+// Called from the game loop (every 100ms); does real work only occasionally.
+function auctionTick() {
+  const now = Date.now();
+  if (state.auctionBid && !_auctionSettling) {
+    const cur = state.auctionBid.mp ? Math.floor(now / AUCTION_SLOT_MS) : getAuctionEpoch();
+    if (state.auctionBid.epoch < cur) settleAuctions();
+  }
+  const onPage = isPageActive("auction");
+  if (MP.available && !MP.busy && !MP.busyBid) {
+    const cur = getAuctionEpoch();
+    if (MP.historyTo != null && MP.historyTo !== cur && now - MP.lastHistory > 15000) {
+      MP.busy = true;
+      mpRefreshHistory(false).catch(() => {}).finally(() => { MP.busy = false; renderAuctionIfOpen(); });
+    } else {
+      const myLive = !!(state.auctionBid && state.auctionBid.mp && state.auctionBid.epoch === cur);
+      const interval = onPage ? 8000 : (myLive ? 45000 : 0);
+      if (interval && now - MP.lastPoll > interval) {
+        MP.busy = true;
+        const before = auctionTopBid(cur);
+        mpRefreshBids(cur).then(() => {
+          const after = auctionTopBid(cur);
+          if (myLive && before && isMyBid(before) && after && !isMyBid(after)) {
+            const l = lotForEpoch(cur);
+            showToast("⚠️ " + (after.playerName || "Another player") + " outbid you on " + (l ? l.name : "the live lot") + " (" + formatMoney(after.amount) + ").");
+          }
+        }).catch(() => {}).finally(() => { MP.busy = false; if (isPageActive("auction")) renderAuction(); });
+      }
+    }
+  }
+  if (onPage && now - _lastAuctionCountdown > 1000) { _lastAuctionCountdown = now; updateAuctionCountdown(); }
+}
 
+function escHtml(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function showToast(msg) {
+  let el = document.getElementById("toast");
+  if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; document.body.appendChild(el); }
+  el.textContent = msg;
+  el.classList.add("visible");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove("visible"), 4200);
+}
 
 
 function doPrestige() {
@@ -3255,7 +3500,7 @@ function showPage(pageName) {
   if (pageName === 'influence') renderConnections();
   if (pageName === 'home') drawIncomeChart();
   if (pageName === 'philanthropy') renderPhilanthropy();
-  if (pageName === 'auction') renderAuction();
+  if (pageName === 'auction') { MP.lastPoll = 0; renderAuction(); }
 }
 function switchBusinessTab(tabName) {
   document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
@@ -3492,6 +3737,10 @@ function renderMarket() {
   });
 }
 
+function bizSceneImg(b) {
+  return window.BTRArt ? `<img class="biz-scene" src="${BTRArt.businessURL(b)}" alt="">` : "";
+}
+
 function matchesFilter(b) {
   if (state.businessFilter === "all") return true;
   if (state.businessFilter === "other") return !b.industry;
@@ -3530,7 +3779,7 @@ function renderLists() {
       let lockReasons = [];
       if (needsInfluence) lockReasons.push(`Requires ${b.requiredInfluence} Influence (you have ${currentInfluence})`);
       if (needsPermit) lockReasons.push(`Permit: ${formatMoney(getEffectivePermitCost(b))}${getPermitDiscount()>0 ? " (−"+(getPermitDiscount()*100).toFixed(0)+"%)" : ""}`);
-      div.innerHTML = `<div class="business-name"><span class="biz-icon">${b.emoji||"🏢"}</span>${b.name}</div><div class="stats">Business cost: ${b.baseCost === 0 ? "FREE" : formatMoney(b.baseCost)} • Influence: +${infl}</div><div class="stats" style="color:#b45309;font-weight:600">${lockReasons.join(" • ")}</div><div class="btn-row">${needsPermit ? `<button class="permit-btn" onclick="buyPermit(${b.id})" ${state.chequing < getEffectivePermitCost(b) || state.isPaused ? "disabled" : ""}>Buy Permit (Unlock) – ${formatMoney(getEffectivePermitCost(b))}${getPermitDiscount()>0 ? " (−"+(getPermitDiscount()*100).toFixed(0)+"%)" : ""}</button>` : ""}</div>`;
+      div.innerHTML = `${bizSceneImg(b)}<div class="business-name">${b.name}</div><div class="stats">Business cost: ${b.baseCost === 0 ? "FREE" : formatMoney(b.baseCost)} • Influence: +${infl}</div><div class="stats" style="color:#b45309;font-weight:600">${lockReasons.join(" • ")}</div><div class="btn-row">${needsPermit ? `<button class="permit-btn" onclick="buyPermit(${b.id})" ${state.chequing < getEffectivePermitCost(b) || state.isPaused ? "disabled" : ""}>Buy Permit (Unlock) – ${formatMoney(getEffectivePermitCost(b))}${getPermitDiscount()>0 ? " (−"+(getPermitDiscount()*100).toFixed(0)+"%)" : ""}</button>` : ""}</div>`;
     } else {
       let levelUpLabel = "Level Up";
       if (b.id === 0 && b.owned && b.level === 0) levelUpLabel = "Level Up (FREE)";
@@ -3545,7 +3794,7 @@ function renderLists() {
       let extraInfo = "";
       if (b.id === 48 && b.owned) extraInfo = ` • Art Value: ${formatMoney(getTotalArtValue())}`;
       if (b.id === 49 && b.owned) extraInfo = ` • Doubles Savings Interest`;
-      div.innerHTML = `<div class="business-name"><span class="biz-icon">${b.emoji||"🏢"}</span>${b.name} ${b.owned ? `(Level ${displayLevel}${atMaxLevel ? " MAX" : ""})` : ""} ${b.hasManager ? " • 👔 Managed" : ""}</div><div class="stats">${b.owned ? `Income: ${formatMoney(income)}/sec` : "Not owned"} • ${b.owned ? (atMaxLevel ? "Maxed" : "Next level: ") : "Cost: "}${atMaxLevel ? "" : (cost === 0 ? "FREE" : formatMoney(cost))} • Influence: +${infl}${extraInfo}</div><div class="btn-row">${b.owned ? `<button class="${earnClass}" onclick="workBusiness(${b.id})" ${earnDisabled || state.isPaused ? "disabled" : ""}>${earnLabel}</button>` : ""}<button class="buy-btn" onclick="buyBusiness(${b.id})" ${atMaxLevel || state.chequing < cost || state.isPaused ? "disabled" : ""}>${b.owned ? levelUpLabel : (b.baseCost === 0 ? "Start for Free" : "Buy Business")}</button>${b.owned ? `<button class="upgrade-btn" onclick="buyUpgrade(${b.id},0)" ${effLevel >= MAX_UPGRADE_LEVEL || state.chequing < efficiencyCost || state.isPaused ? "disabled" : ""}>${efficiencyLabel}</button><button class="upgrade-btn" onclick="buyUpgrade(${b.id},1)" ${eqLevel >= MAX_UPGRADE_LEVEL || state.chequing < equipmentCost || state.isPaused ? "disabled" : ""}>${equipmentLabel}</button><button class="manager-btn" onclick="hireManager(${b.id})" ${b.hasManager || state.chequing < managerCost || state.isPaused ? "disabled" : ""}>${b.hasManager ? "✓ Manager Hired" : `Hire Manager (${formatMoney(managerCost)})`}</button><button class="employee-btn" onclick="hireEmployee(${b.id})" ${state.chequing < employeeCost || state.isPaused ? "disabled" : ""}>${employeeLabel}</button><button class="sell-btn" onclick="sellBusiness(${b.id})" style="background:#fff;color:#b91c1c;border:1px solid #fecaca;">Sell (${formatMoney(getBusinessSalePayout(b))})</button>` : ""}</div>`;
+      div.innerHTML = `${bizSceneImg(b)}<div class="business-name">${b.name} ${b.owned ? `(Level ${displayLevel}${atMaxLevel ? " MAX" : ""})` : ""} ${b.hasManager ? " • 👔 Managed" : ""}</div><div class="stats">${b.owned ? `Income: ${formatMoney(income)}/sec` : "Not owned"} • ${b.owned ? (atMaxLevel ? "Maxed" : "Next level: ") : "Cost: "}${atMaxLevel ? "" : (cost === 0 ? "FREE" : formatMoney(cost))} • Influence: +${infl}${extraInfo}</div><div class="btn-row">${b.owned ? `<button class="${earnClass}" onclick="workBusiness(${b.id})" ${earnDisabled || state.isPaused ? "disabled" : ""}>${earnLabel}</button>` : ""}<button class="buy-btn" onclick="buyBusiness(${b.id})" ${atMaxLevel || state.chequing < cost || state.isPaused ? "disabled" : ""}>${b.owned ? levelUpLabel : (b.baseCost === 0 ? "Start for Free" : "Buy Business")}</button>${b.owned ? `<button class="upgrade-btn" onclick="buyUpgrade(${b.id},0)" ${effLevel >= MAX_UPGRADE_LEVEL || state.chequing < efficiencyCost || state.isPaused ? "disabled" : ""}>${efficiencyLabel}</button><button class="upgrade-btn" onclick="buyUpgrade(${b.id},1)" ${eqLevel >= MAX_UPGRADE_LEVEL || state.chequing < equipmentCost || state.isPaused ? "disabled" : ""}>${equipmentLabel}</button><button class="manager-btn" onclick="hireManager(${b.id})" ${b.hasManager || state.chequing < managerCost || state.isPaused ? "disabled" : ""}>${b.hasManager ? "✓ Manager Hired" : `Hire Manager (${formatMoney(managerCost)})`}</button><button class="employee-btn" onclick="hireEmployee(${b.id})" ${state.chequing < employeeCost || state.isPaused ? "disabled" : ""}>${employeeLabel}</button><button class="sell-btn" onclick="sellBusiness(${b.id})" style="background:#fff;color:#b91c1c;border:1px solid #fecaca;">Sell (${formatMoney(getBusinessSalePayout(b))})</button>` : ""}</div>`;
     }
     list.appendChild(div);
   });
@@ -3570,16 +3819,16 @@ function renderLists() {
     else if (b.industry === "defense") borderClass = " ind-defense";
     div.className = "business" + borderClass + (unlocked ? "" : " locked");
     if (!unlocked) {
-      div.innerHTML = `<div class="business-name">🔒 <span class="biz-icon">${b.emoji||"🏢"}</span>${b.name}</div><div class="stats">Locked — purchase the previous established business to unlock</div>`;
+      div.innerHTML = `${bizSceneImg(b)}<div class="business-name">🔒 ${b.name}</div><div class="stats">Locked — purchase the previous established business to unlock</div>`;
     } else {
       let extraNote = b.id === 34 ? " • Reduces Vehicle upkeep by 1%" : "";
-      div.innerHTML = `<div class="business-name"><span class="biz-icon">${b.emoji||"🏢"}</span>${b.name} ${b.owned ? "(Owned)" : ""} ${b.hasManager ? " • 👔 Manager Included" : ""}</div><div class="stats">${b.owned ? `Income: ${formatMoney(income)}/sec` : `Already running • Est. Income: ${formatMoney(b.baseIncome * (1 + b.level * 0.5) * 1.75)}/sec`} • Price: ${formatMoney(cost)} • Influence: +${infl}${bonusText}${extraNote}</div><div class="btn-row">${b.owned ? `<button class="earn-btn managed" disabled>👔 Manager Working</button><button class="employee-btn" onclick="hireEmployee(${b.id})" ${state.chequing < employeeCost || state.isPaused ? "disabled" : ""}>Hire Employees (${formatMoney(employeeCost)}) • ${empCount}</button><button class="sell-btn" onclick="sellBusiness(${b.id})" style="background:#fff;color:#b91c1c;border:1px solid #fecaca;">Sell (${formatMoney(getBusinessSalePayout(b))})</button>` : ""}<button class="buy-btn" onclick="buyBusiness(${b.id})" ${b.owned || state.chequing < cost || state.isPaused ? "disabled" : ""}>${b.owned ? "Already Owned" : "Buy Established Business"}</button></div>`;
+      div.innerHTML = `${bizSceneImg(b)}<div class="business-name">${b.name} ${b.owned ? "(Owned)" : ""} ${b.hasManager ? " • 👔 Manager Included" : ""}</div><div class="stats">${b.owned ? `Income: ${formatMoney(income)}/sec` : `Already running • Est. Income: ${formatMoney(b.baseIncome * (1 + b.level * 0.5) * 1.75)}/sec`} • Price: ${formatMoney(cost)} • Influence: +${infl}${bonusText}${extraNote}</div><div class="btn-row">${b.owned ? `<button class="earn-btn managed" disabled>👔 Manager Working</button><button class="employee-btn" onclick="hireEmployee(${b.id})" ${state.chequing < employeeCost || state.isPaused ? "disabled" : ""}>Hire Employees (${formatMoney(employeeCost)}) • ${empCount}</button><button class="sell-btn" onclick="sellBusiness(${b.id})" style="background:#fff;color:#b91c1c;border:1px solid #fecaca;">Sell (${formatMoney(getBusinessSalePayout(b))})</button>` : ""}<button class="buy-btn" onclick="buyBusiness(${b.id})" ${b.owned || state.chequing < cost || state.isPaused ? "disabled" : ""}>${b.owned ? "Already Owned" : "Buy Established Business"}</button></div>`;
     }
     estList.appendChild(div);
   });
 
   const vault = document.getElementById("vaultDisplay");
-  const categories = ["Art", "Vehicles", "Real Estate", "Other"];
+  const categories = ["Art", "Vehicles", "Real Estate", "Jewelry & Watches", "Collectibles", "Other"];
   let vaultHTML = "";
   categories.forEach(cat => {
     const itemsInCat = [];
@@ -3619,8 +3868,9 @@ function renderLists() {
         shopHTML += `<div class="treasure-item"><div class="business-name">${t.name}</div><div class="stats">Cost: ${formatMoney(t.cost)} • Influence: +${t.influence || 0} each • You own: ${state.goldBars}</div><button class="buy-btn" onclick="buyTreasure('${t.id}')" ${state.chequing < t.cost || state.isPaused ? "disabled" : ""}>Buy Gold Bar</button></div>`;
       } else {
         const owned = state.treasures.includes(t.id);
+        const thumb = (isOpen && t.category === "Real Estate" && window.BTRArt && BTRArt.hasEstateScene(t.id)) ? `<img class="biz-scene" src="${BTRArt.estateURL(t.id)}" alt="">` : "";
         const upkeepText = t.upkeep > 0 ? ` • Upkeep: ${formatMoney(t.upkeep)}/sec` : "";
-        shopHTML += `<div class="treasure-item"><div class="business-name">${t.name}</div><div class="stats">Cost: ${formatMoney(t.cost)}${upkeepText} • Influence: +${t.influence || 0}</div><button class="buy-btn" onclick="buyTreasure('${t.id}')" ${owned || state.chequing < t.cost || state.isPaused ? "disabled" : ""}>${owned ? "Owned ✓" : "Buy Treasure"}</button></div>`;
+        shopHTML += `<div class="treasure-item">${thumb}<div class="business-name">${t.name}</div><div class="stats">Cost: ${formatMoney(t.cost)}${upkeepText} • Influence: +${t.influence || 0}</div><button class="buy-btn" onclick="buyTreasure('${t.id}')" ${owned || state.chequing < t.cost || state.isPaused ? "disabled" : ""}>${owned ? "Owned ✓" : "Buy Treasure"}</button></div>`;
       }
     });
     shopHTML += `</div>`;
@@ -3696,11 +3946,25 @@ function load() {
     (loaded.businesses || []).forEach(oldB => {
       const existing = state.businesses.find(b => b.id === oldB.id);
       if (existing) {
+        if (oldB.invested) existing.invested = oldB.invested;
         existing.owned = oldB.owned; existing.level = oldB.level;
         existing.upgrades = oldB.upgrades || [0, 0]; existing.employees = oldB.employees || 0;
         existing.hasManager = oldB.hasManager || false; existing.hasPermit = oldB.hasPermit;
       }
     });
+    // Businesses won at auction or bought out from rivals aren't in the master list: bring them back.
+    (loaded.businesses || []).forEach(oldB => {
+      if ((oldB.fromAuction || oldB.fromRivalId) && !state.businesses.some(b => b.id === oldB.id)) state.businesses.push(oldB);
+    });
+    // Same for treasures won at auction (their catalog entries are created when won).
+    (state.treasures || []).forEach(id => {
+      if (!String(id).startsWith("auction_") || state.treasureCatalog.some(t => t.id === id)) return;
+      const savedT = (loaded.treasureCatalog || []).find(t => t.id === id);
+      const lot = AUCTION_LOTS.find(l => "auction_" + l.id === id);
+      if (savedT) state.treasureCatalog.push(savedT);
+      else if (lot) state.treasureCatalog.push({ id, name: lot.name, cost: lot.price, value: lot.price, multiple: false, category: lot.treasureCategory || "Other", upkeep: lot.upkeep || 0, influence: lot.influence || 50 });
+    });
+    if (state.auctionPlayerName === undefined) state.auctionPlayerName = "";
     if (!state.portfolio) state.portfolio = {};
     if (state.lastStockUpdateDay === undefined) state.lastStockUpdateDay = 0;
     if (state.lifetimeStockPL === undefined) state.lifetimeStockPL = 0;
@@ -3782,13 +4046,7 @@ setInterval(() => {
   if (Date.now() > nextEventTime) { triggerRivalEvent(); nextEventTime = Date.now() + (60 + Math.random() * 240) * 1000; }
   if (state.activeEvent && Date.now() > state.activeEvent.endTime) state.activeEvent = null;
 
-  const auctionPage = document.getElementById('page-auction');
-  if (auctionPage && auctionPage.classList.contains('active')) {
-    if (!window._lastAuctionRender || Date.now() - window._lastAuctionRender > 1000) {
-      window._lastAuctionRender = Date.now();
-      updateAuctionCountdown();
-    }
-  }
+  auctionTick();
 
   if (!state.activeDilemma && state.gameStarted && Date.now() - (state.lastDilemmaTime || 0) > (DILEMMA_COOLDOWN_MS + Math.random() * 5 * 60 * 1000)) {
     if (Math.random() < 0.35) triggerDilemma(false);
@@ -3853,6 +4111,7 @@ setInterval(() => {
 
 load();
 fullUpdateUI();
+mpInit();
 </script>
 </body>
 </html>

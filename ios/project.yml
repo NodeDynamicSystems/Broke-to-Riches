@@ -19,6 +19,9 @@ targets:
     platform: iOS
     sources:
       - path: BrokeToRiches
+        excludes: ["*.js"]
+      - path: BrokeToRiches/art.js
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.nodedynamics.BrokeToRiches
@@ -34,6 +37,11 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
+        # Multiplayer Live Auction (iCloud/CloudKit, see AuctionBridge.swift). Off until the
+        # iCloud container is set up. To turn on: set this to true, add
+        # CODE_SIGN_ENTITLEMENTS: BrokeToRiches.entitlements above, and set ICLOUD_ENABLED
+        # to "true" in .github/workflows/ios.yml.
+        BTRCloudKitEnabled: false
         LSApplicationCategoryType: public.app-category.simulation-games
         UILaunchScreen:
           UIColorName: LaunchBackground

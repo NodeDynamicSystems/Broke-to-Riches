@@ -51,6 +51,12 @@ jobs:
             | tee build/xcodebuild.log | grep -E "error:|warning:|BUILD (SUCCEEDED|FAILED)" || true
           grep -q "BUILD SUCCEEDED" build/xcodebuild.log
 
+      - name: Check the game files are in the app
+        run: |
+          APP=build/DerivedData/Build/Products/Debug-iphonesimulator/BrokeToRiches.app
+          for f in index.html art.js; do test -f "$APP/$f" || { echo "::error::$f is missing from the app bundle"; exit 1; }; done
+          echo "index.html and art.js bundled"
+
       - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4
@@ -71,6 +77,8 @@ jobs:
       run:
         working-directory: ios
     env:
+      # Set to "true" once multiplayer (iCloud) is enabled in ios/project.yml.
+      ICLOUD_ENABLED: "false"
       DAX_TEAM_ID: ${{ vars.DAX_TEAM_ID || secrets.DAX_TEAM_ID }}
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -118,6 +126,51 @@ jobs:
             | tee build/archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" || true
           grep -q "ARCHIVE SUCCEEDED" build/archive.log
 
+      - name: Embed iCloud entitlements
+        if: env.ICLOUD_ENABLED == 'true'
+        run: |
+          # The archive is unsigned, so its entitlements must be attached here for the
+          # export step to carry them into the App Store signature.
+          APP=build/BrokeToRiches.xcarchive/Products/Applications/BrokeToRiches.app
+          ENT="$RUNNER_TEMP/app.entitlements"
+          cp BrokeToRiches.entitlements "$ENT"
+          /usr/libexec/PlistBuddy -c "Add :com.apple.developer.icloud-container-environment string Production" "$ENT"
+          /usr/libexec/PlistBuddy -c "Add :com.apple.developer.team-identifier string $DAX_TEAM_ID" "$ENT"
+          /usr/libexec/PlistBuddy -c "Add :application-identifier string $DAX_TEAM_ID.com.nodedynamics.BrokeToRiches" "$ENT"
+          codesign --force --sign - --entitlements "$ENT" --generate-entitlement-der "$APP"
+          codesign -d --entitlements - "$APP"
+
+      - name: Export signed app and check iCloud
+        if: env.ICLOUD_ENABLED == 'true'
+        run: |
+          cat > build/ExportCheck.plist <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>export</string>
+            <key>teamID</key><string>${DAX_TEAM_ID}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath build/BrokeToRiches.xcarchive \
+            -exportOptionsPlist build/ExportCheck.plist \
+            -exportPath build/ipa \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          mkdir -p build/ipa/unzipped && unzip -q build/ipa/*.ipa -d build/ipa/unzipped
+          codesign -d --entitlements - build/ipa/unzipped/Payload/BrokeToRiches.app 2>&1 | tee build/entitlements.txt
+          grep -q "iCloud.com.nodedynamics.BrokeToRiches" build/entitlements.txt || {
+            echo "::error::The signed app has no iCloud entitlement. In the Apple Developer site, enable iCloud (CloudKit) on the App ID com.nodedynamics.BrokeToRiches and assign the container iCloud.com.nodedynamics.BrokeToRiches."
+            exit 1
+          }
+
       - name: Export and upload to TestFlight
         run: |
           cat > build/ExportOptions.plist <<EOF
@@ -150,5 +203,6 @@ jobs:
           name: testflight-logs
           path: |
             ios/build/archive.log
+            ios/build/entitlements.txt
             ios/build/export/*.log
           if-no-files-found: ignore
