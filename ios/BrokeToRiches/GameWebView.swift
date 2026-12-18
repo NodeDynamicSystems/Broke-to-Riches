@@ -20,6 +20,8 @@ struct GameWebView: UIViewRepresentable {
         let controller = config.userContentController
         controller.add(context.coordinator, name: "saveGame")
         controller.add(context.coordinator, name: "resetGame")
+        // Shared Live Auction (CloudKit). Replies go straight back to the page as a Promise.
+        controller.addScriptMessageHandler(context.coordinator.auction, contentWorld: .page, name: "auction")
         context.coordinator.installRestoreScript(on: controller)
 
         let webView = WKWebView(frame: .zero, configuration: config)
@@ -44,6 +46,7 @@ struct GameWebView: UIViewRepresentable {
 
     final class Coordinator: NSObject, WKUIDelegate, WKNavigationDelegate, WKScriptMessageHandler, UIScrollViewDelegate {
         weak var webView: WKWebView?
+        let auction = AuctionBridge()
 
         override init() {
             super.init()
@@ -128,6 +131,15 @@ struct GameWebView: UIViewRepresentable {
             alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in completionHandler(false) })
             alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(true) })
             if !present(alert, from: webView) { completionHandler(false) }
+        }
+
+        func webView(_ webView: WKWebView, runJavaScriptTextInputPanelWithPrompt prompt: String, defaultText: String?,
+                     initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (String?) -> Void) {
+            let alert = UIAlertController(title: nil, message: prompt, preferredStyle: .alert)
+            alert.addTextField { $0.text = defaultText }
+            alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in completionHandler(nil) })
+            alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(alert.textFields?.first?.text) })
+            if !present(alert, from: webView) { completionHandler(nil) }
         }
 
         private func present(_ alert: UIAlertController, from webView: WKWebView) -> Bool {

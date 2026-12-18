@@ -19,6 +19,9 @@ targets:
     platform: iOS
     sources:
       - path: BrokeToRiches
+        excludes: ["*.js"]
+      - path: BrokeToRiches/art.js
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.nodedynamics.BrokeToRiches
@@ -27,6 +30,7 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: BrokeToRiches.entitlements
     info:
       path: BrokeToRiches/Info.plist
       properties:
@@ -34,6 +38,8 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
+        # The shared Live Auction uses iCloud (CloudKit); see AuctionBridge.swift.
+        BTRCloudKitEnabled: true
         LSApplicationCategoryType: public.app-category.simulation-games
         UILaunchScreen:
           UIColorName: LaunchBackground
