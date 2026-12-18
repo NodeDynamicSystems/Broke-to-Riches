@@ -59,19 +59,19 @@ jobs:
           path: ios/build/xcodebuild.log
           if-no-files-found: ignore
 
-  # Signed build uploaded to TestFlight. Runs on main (or by hand) once the
-  # repository variable DAX_TEAM_ID and the ASC_* secrets are set.
+  # Signed build uploaded to TestFlight. Runs on main, by hand, and monthly.
+  # DAX_TEAM_ID may be a repository variable or a secret; the ASC_* values are secrets.
   testflight:
     name: TestFlight
     needs: build
-    if: vars.DAX_TEAM_ID != '' && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule')
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     runs-on: macos-26-intel   # arm64 Mac runners often can't take signing jobs; Intel ones start reliably
     timeout-minutes: 45
     defaults:
       run:
         working-directory: ios
     env:
-      DAX_TEAM_ID: ${{ vars.DAX_TEAM_ID }}
+      DAX_TEAM_ID: ${{ vars.DAX_TEAM_ID || secrets.DAX_TEAM_ID }}
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
     steps:
